@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구약여행 설치</title>
+<meta name="description" content="아기 양과 함께 걷는 2027 구약 읽기. 300회차 체크, 알림, 밀린 계획 다시 짜기.">
+<meta property="og:title" content="구약여행"><meta property="og:description" content="아기 양과 함께 걷는 2027 구약 읽기">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="guyak-icon.png"><link rel="apple-touch-icon" href="guyak-icon.png">
+<meta name="apple-mobile-web-app-title" content="구약여행"><meta name="theme-color" content="#bfe6ff">
+<script>if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)location.replace('app.html')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#edf8ea;color:#3d2c4e;font:17px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;color-scheme:light}
+h1,h2,.b{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;line-height:1.2;margin:0}p{margin:0}
+header{background:#bfe6ff;text-align:center;padding:44px 20px 0;overflow:hidden;position:relative}
+h1{font-size:clamp(46px,14vw,64px)}header p{margin-top:8px;font-size:18px}
+#art{display:block;width:100%;max-width:760px;height:250px;margin:6px auto -1px;position:relative}
+#art>svg.l{position:absolute;left:50%;bottom:0;width:max(100vw,760px);height:190px;transform:translateX(-50%)}
+#lamb{position:absolute;left:50%;bottom:10px;width:220px;margin-left:-110px;transform-origin:50% 100%;animation:b 3.2s ease-in-out infinite}#lamb svg{display:block;width:100%}
+@keyframes b{50%{transform:scale(1.025,.975)}}@media(prefers-reduced-motion:reduce){#lamb{animation:none}}
+main{max-width:520px;margin:0 auto;padding:20px 16px 48px}
+.card{background:#fff;border-radius:28px;padding:24px 20px;margin-bottom:16px}
+h2{font-size:25px;margin-bottom:8px}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border:0;border-radius:22px;background:#ff9f8c;color:#3d2c4e;font-size:22px;text-decoration:none;box-shadow:0 6px 0 #e27a66;margin:18px 0 14px;cursor:pointer;padding:10px 16px}
+.b:active{transform:translateY(4px);box-shadow:0 2px 0 #e27a66}
+.t{display:flex;align-items:center;justify-content:center;min-height:48px;color:#4b62b8;font-weight:500}
+ol{list-style:none;margin:16px 0 0;padding:0;counter-reset:n}li{counter-increment:n;display:grid;grid-template-columns:40px 1fr 44px;gap:12px;align-items:center;padding:12px 0;min-height:68px}li+li{border-top:2px solid #ece6f2}
+li::before{content:counter(n);width:40px;height:40px;border-radius:50%;background:#ffd25e;display:grid;place-items:center;font:20px Jua,sans-serif}
+li svg{width:44px;height:44px;padding:9px;border-radius:14px;background:#c5e6ff;fill:none;stroke:#3d2c4e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}li img{width:44px;height:44px;border-radius:12px}
+.s{font-size:15px;color:#6f6080}:focus-visible{outline:3px solid #4b62b8;outline-offset:3px}
+</style></head><body>
+<header><h1>구약여행</h1><p>아기 양과 함께 걷는 2027 구약 읽기</p>
+<div id="art"><svg class="l" viewBox="0 0 760 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92Q150 30 330 84T760 60V190H0Z" fill="#c5edbf"/><path d="M0 140Q210 90 420 124T760 112V190H0Z" fill="#a5dfae"/></svg><div id="lamb"></div></div></header>
+<main>
+<section class="card" id="kakao" hidden><h2>브라우저로 열어 주세요</h2><p>지금은 카카오톡 안에서 보고 있어요. 밖으로 나가야 설치할 수 있어요.</p><a class="b" id="out" href="#">브라우저로 열기</a><p class="s">버튼이 안 되면 화면 구석의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.</p></section>
+<section class="card" id="android" hidden><h2>안드로이드</h2><p>정한 시각에 그날 읽을 본문을 알려 주는 앱이에요.</p>
+<a class="b" id="apk" href="#">앱 다운로드</a><p class="s" id="apkHelp">내려받은 파일을 열고, 안내가 나오면 ‘이번 설치 허용’을 선택해 주세요. 스토어를 거치지 않은 앱이라 경고가 나올 수 있어요.</p>
+<button class="b" id="pwa" hidden>홈 화면에 설치</button><a class="t" href="app.html">설치하지 않고 웹에서 쓰기</a></section>
+<section class="card" id="ios" hidden><h2>아이폰</h2><p>홈 화면에 추가하면 앱처럼 쓸 수 있어요.</p>
+<ol><li><span>사파리에서 <b>공유</b> 버튼을 눌러요</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></li>
+<li><span>목록을 내려 <b>홈 화면에 추가</b>를 눌러요</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></li>
+<li><span>홈 화면의 <b>아기 양</b>을 눌러 시작해요</span><img src="guyak-icon.png" alt=""></li></ol>
+<p class="s" style="margin-top:12px">공유 버튼이 안 보이면 주소창 옆 메뉴(점 세 개)를 먼저 눌러 보세요. 체크는 홈 화면에 추가한 뒤에 시작해 주세요.</p></section>
+<section class="card" id="pc" hidden><h2>휴대폰에서 열어 주세요</h2><p>이 주소를 휴대폰으로 열면 기종에 맞는 설치 방법이 나와요.</p><a class="t" href="app.html">컴퓨터에서 바로 쓰기</a></section>
+<p class="s" style="text-align:center">가입이 필요 없고, 읽은 기록은 내 휴대폰에만 저장돼요.</p>
+</main>
+<script>window.APK_URL="guyak-app.apk"</script>
+<script>{
+const IC=['<path d="M3 21V9a4.200 4.200 0 0 1 8.500 0v12ZM12.500 21V9a4.200 4.200 0 0 1 8.500 0v12Z"/><path d="M5.500 11h3M5.500 14.500h3M15 11h3M15 14.500h3" fill="none"/>','<path d="M4 21V6h3.500v2.500h2.700V6h3.600v2.500h2.700V6H20v15Z"/><path d="M9.500 21v-4a2.500 2.500 0 0 1 5 0v4Z"/>','<path d="M4 19 2.500 7.500 8 11.500 12 5l4 6.500 5.500-4L20 19Z"/><path d="M4.500 15.500h15" fill="none"/>','<path d="M9 17.500V5l11-2v12.500" fill="none"/><ellipse cx="6.300" cy="17.800" rx="3" ry="2.600"/><ellipse cx="17.300" cy="15.800" rx="3" ry="2.600"/>','<path d="M6 5h12v14H6Z"/><rect x="3" y="2.500" width="18" height="4" rx="2"/><rect x="3" y="17.500" width="18" height="4" rx="2"/><path d="M9 10h6M9 13.500h4" fill="none"/>','<path d="M3 13.500c4 .5 5-2 6-5 1-2.500 3.500-4 6-3l4 1-2 2c.5 6-3 10-8.500 10-2.500 0-4.500-1.500-5.500-5Z"/><path d="M9 13c2 1.500 4 1 5-1" fill="none"/><path d="M15.500 8.200h.01" stroke-width="2.600"/>'],svg=(k,c='')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.600 5.300 5.900.8-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.8Z"/></svg>';
+const SCAL='M50 4'+Array.from({length:14},(_,i)=>{const a=(i+1)/14*2*Math.PI;return`A10.500 10.500 0 0 1 ${(50+46*Math.sin(a)).toFixed(2)} ${(50-46*Math.cos(a)).toFixed(2)}`}).join('')+'Z';
+const lamb=m=>{const w=[[34,72,21],[46,52,22],[72,42,24],[98,52,22],[110,72,21],[98,92,20],[72,97,22],[46,92,20]],W2=(f,y)=>`<g fill="${f}">${w.map(c=>`<circle cx="${c[0]}" cy="${c[1]+y}" r="${c[2]}"/>`).join('')}<circle cx="72" cy="${72+y}" r="32"/></g>`,
+ E=m=='joy'?'<path d="M54 74q5-7 10 0M80 74q5-7 10 0" fill="none" stroke="#3d2c4e" stroke-width="3.500" stroke-linecap="round"/>':m=='zz'?'<path d="M54 72q5 5 10 0M80 72q5 5 10 0" fill="none" stroke="#3d2c4e" stroke-width="3.500" stroke-linecap="round"/>':'<g fill="#3d2c4e"><circle cx="59" cy="72" r="4.600"/><circle cx="85" cy="72" r="4.600"/></g><g fill="#fff"><circle cx="60.800" cy="70.300" r="1.600"/><circle cx="86.800" cy="70.300" r="1.600"/></g>';
+ return`<svg viewBox="0 0 144 132" aria-hidden="true"><g fill="#6b5479"><rect x="46" y="104" width="13" height="24" rx="6.500"/><rect x="85" y="104" width="13" height="24" rx="6.500"/></g>${W2('#dccff0',4)}${W2('#fff',0)}<g fill="#f5c3b3"><ellipse cx="38" cy="66" rx="13" ry="7.500" transform="rotate(-24 38 66)"/><ellipse cx="106" cy="66" rx="13" ry="7.500" transform="rotate(24 106 66)"/></g><ellipse cx="72" cy="75" rx="29" ry="25" fill="#ffe4d8"/><g fill="#fff"><circle cx="56" cy="51" r="10"/><circle cx="72" cy="47" r="12"/><circle cx="88" cy="51" r="10"/></g>${E}<g fill="#ffa9a0" opacity=".8"><ellipse cx="51" cy="82" rx="5.500" ry="3.800"/><ellipse cx="93" cy="82" rx="5.500" ry="3.800"/></g><path d="M69 79h6l-3 3.500Z" fill="#e27a66" stroke="#e27a66" stroke-width="1.500" stroke-linejoin="round"/><path d="${m=='joy'?'M66 86q6 8 12 0Z':'M67 86q2.500 3 5 0 2.500 3 5 0'}" fill="${m=='joy'?'#e27a66':'none'}" stroke="#3d2c4e" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 98q20 11 40 0" fill="none" stroke="#ff9f8c" stroke-width="6" stroke-linecap="round"/><circle cx="72" cy="107" r="6.500" fill="#ffd25e"/><path d="M72 107v3" stroke="#3d2c4e" stroke-width="2" stroke-linecap="round"/></svg>`};
+
+const $=i=>document.getElementById(i),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,and=/Android/i.test(ua);
+$('lamb').innerHTML=lamb('hi');
+if(/KAKAOTALK/i.test(ua)){$('kakao').hidden=false;$('out').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
+else if(ios)$('ios').hidden=false;
+else if(and)$('android').hidden=false;
+else for(const k of['pc','android','ios'])$(k).hidden=false;
+let u=String(window.APK_URL||'').trim();const g=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);if(g)u='https://drive.google.com/uc?export=download&id='+g[1];
+const ok=/^https:\/\//.test(u)||/^[\w./-]+\.apk$/.test(u);if(ok)$('apk').href=u;else $('apk').hidden=$('apkHelp').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(ok||!and)return;$('pwa').hidden=false;$('pwa').onclick=()=>{e.prompt();$('pwa').hidden=true}});
+}</script></body></html>

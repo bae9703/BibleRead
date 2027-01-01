@@ -1,0 +1,1 @@
+{"name": "구약여행 읽기표", "short_name": "구약여행", "lang": "ko", "start_url": "app.html", "scope": "./", "display": "standalone", "background_color": "#bfe6ff", "theme_color": "#bfe6ff", "icons": [{"src": "guyak-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "guyak-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
