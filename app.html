@@ -185,10 +185,10 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;bo
 <section><h3>읽기 계획</h3><p id="pe"></p><div class="row"><button class="go" data-plan>계획 다시 짜기</button></div></section>
 <section><h3>이미 읽은 분량 한꺼번에 체크</h3><div class="row"><label for="upto">1회차부터</label><input id="upto" type="number" inputmode="numeric" min="1" max="300" style="width:90px"><span>회차까지</span><button id="bulk">모두 체크</button></div></section>
 <section><h3>원래 읽기표 일정</h3><p class="dim">체크 기록은 그대로 두고 날짜만 교회 읽기표 일정(12월 16일 완독)으로 되돌려요.</p><div class="row"><button id="orig">원래 일정으로 되돌리기</button></div></section>
-<section><h3>기록 백업</h3><p>기록은 이 휴대폰의 브라우저에만 저장돼요. 방문 기록을 지우거나 휴대폰을 바꾸면 사라지니 가끔 백업해 두세요.</p><div class="row"><button id="bkOut">백업 파일 저장</button><button id="bkIn">백업 불러오기</button><input id="bkFile" type="file" accept=".json,application/json" hidden></div></section>
+<section><h3>기록 백업</h3><p id="bkTxt">기록은 이 휴대폰에만 저장돼요. 방문 기록을 지우거나 휴대폰을 바꾸면 사라지니 가끔 백업해 두세요.</p><div class="row"><button id="bkOut">백업 파일 저장</button><button id="bkIn">백업 불러오기</button><button data-bkhelp>저장·복구 방법 보기</button><input id="bkFile" type="file" accept=".json,application/json,application/octet-stream,text/plain" hidden></div><p class="dim" style="margin-top:10px">파일 이름은 오늘 날짜로 자동으로 정해져요.</p></section>
 <section><h3>홈 화면에 추가</h3><p>앱처럼 아이콘으로 열 수 있어요. 체크를 시작하기 전에 먼저 추가하는 것이 좋아요.</p><p class="dim" style="margin-top:6px">아이폰 사파리: 공유 버튼, 홈 화면에 추가<br>안드로이드 크롬: 오른쪽 위 메뉴, 홈 화면에 추가</p></section>
 <section><h3>함께 보면 좋은 영상</h3><div class="links"><a href="https://m.site.naver.com/1XBNo" target="_blank" rel="noopener">공동체성경읽기 드라마바이블</a><a href="https://m.site.naver.com/2n5up" target="_blank" rel="noopener">바이블프로젝트 구약개관</a><a href="https://m.site.naver.com/1XBMM" target="_blank" rel="noopener">성경읽기표 다운로드</a></div></section>
-<p class="dim" style="text-align:center;margin-top:18px">구약여행 버전 5.1</p></section>
+<p class="dim" style="text-align:center;margin-top:18px">구약여행 버전 5.2</p></section>
 </main>
 
 <style>
@@ -205,7 +205,7 @@ dialog .end{display:flex;justify-content:flex-end;gap:10px;margin:18px 0 4px}
 </style>
 <nav aria-label="화면"><div id="nav"></div></nav>
 <div id="toast" role="status" hidden><span></span><button>실행취소</button></div>
-<dialog id="noteDlg" aria-labelledby="nh"><h2 id="nh"></h2><textarea id="noteText" maxlength="1000" aria-label="한 줄 감사" placeholder="오늘 말씀에서 받은 은혜를 적어 보세요"></textarea><div class="end"><button id="nx">닫기</button><button class="go" id="ns">저장</button></div></dialog>
+<dialog id="helpDlg" aria-labelledby="hh"><style>.hp{margin:6px 0 14px;padding-left:22px}.hp li{margin:7px 0;line-height:1.6}.hn{background:var(--line);border-radius:16px;padding:10px 14px;margin:0 0 20px;word-break:break-all}#helpDlg .mh{font-size:1.1em;margin-top:14px}</style><h2 id="hh">기록 저장과 복구 방법</h2><div id="helpBody"></div><div class="end"><button id="hx">닫기</button></div></dialog><dialog id="noteDlg" aria-labelledby="nh"><h2 id="nh"></h2><textarea id="noteText" maxlength="1000" aria-label="한 줄 감사" placeholder="오늘 말씀에서 받은 은혜를 적어 보세요"></textarea><div class="end"><button id="nx">닫기</button><button class="go" id="ns">저장</button></div></dialog>
 <dialog id="bkDlg" aria-labelledby="bh"><div class="row" style="justify-content:space-between"><h2 id="bh">책 소개</h2><select id="bkSel" aria-label="책 고르기"></select></div><div id="bkBody"></div><div class="end"><button id="bx">닫기</button></div></dialog>
 <dialog id="eraDlg" aria-labelledby="eh"><h2 id="eh">성경 연대기</h2><p class="dim" style="margin-top:6px">분홍색이 읽는 곳의 시대예요.</p><ol id="eraList"></ol><p class="dim">책의 자리는 지구촌교회 연대기순 읽기표를 따랐고, 역대상·하는 내용에 맞는 때에 나눠 넣었어요. 욥기, 요엘, 오바댜처럼 시기에 여러 의견이 있는 책도 있어요.</p><div class="end"><button id="ex2">닫기</button></div></dialog>
 <dialog id="planDlg" aria-labelledby="ph"><h2 id="ph">남은 계획 다시 짜기</h2><p class="dim" style="margin-top:6px">체크한 기록은 그대로 있고, 안 읽은 회차의 날짜만 바뀌어요.</p><p class="dim" id="snote" hidden></p><div id="opts"></div><div class="end"><button id="px">닫기</button><button class="go" id="pa">이 계획으로 바꾸기</button></div></dialog>
@@ -358,6 +358,7 @@ function openEra(L){const P=L.flatMap(parts),on=P.map(p=>at(p)[1]),hit=([b,a=1,z
  $('eraList').innerHTML=ERA.map((e,k)=>`<li class="${on.includes(k)?'now':''}"><b>${e[0]}</b><p>${e[1]}</p>${SUB[k]?SUB[k].map(([n,...B])=>{const h=B.some(hit);return`<p class="sub ${h?'on':''}"${h?' aria-current="true"':''}><strong>${n}</strong><span>${B.map(nm).join(' · ')}</span></p>`}).join(''):`<p class="dim">${e[2]}</p>`}</li>`).join('');
  $('eraDlg').showModal();const n=document.querySelector('#eraList .now');$('eraDlg').scrollTop=n?Math.max(0,n.offsetTop-20):0}
 /* backup nudge: 10+ readings and 30 days since the last backup (or first check) */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,LOSS=window.Phone?'앱을 지우거나':IOS&&navigator.standalone?'홈 화면의 구약여행을 삭제하거나':'인터넷 방문 기록을 지우거나',bkName=()=>'구약여행-백업-'+today()+'.json';
 let backup=null;const needBk=()=>{if(!backup)return false;const ds=all.map(done).filter(Boolean).sort(),t=today();return ds.length>9&&add(st.set.bk||ds[0],30)<=t&&(st.set.bkNext||'')<=t};
 const short=b=>`<p>${INTRO[b][0]}</p><p><b>이 책에서 만나는 하나님</b><br>${INTRO[b][1]}</p><p><b>이렇게 읽어 보세요</b><br>${INTRO[b][2]}</p>`;
 const more=(b,p)=>{const m=MORE[b],u=b=='시'?'편':'장';return`<p class="mh">한눈에 보는 흐름</p>${m.o.map(([a,z,x])=>{const h=p&&p.a<=z&&p.z>=a;return`<p class="fl ${h?'on':''}"><strong>${a==z?a:a+'–'+z}${u}</strong><span>${x}${h?'<em>오늘 여기</em>':''}</span></p>`}).join('')}<p class="mh">예수님과 이어지는 곳</p><p>${m.j}</p>`};
@@ -376,7 +377,7 @@ function vToday(){const t=today(),L=late(),td=all.filter(i=>plan(i)==t&&!sk(i)),
  else if(!td.length)h+=`<div class="card"><div class="big" style="margin-top:0">${t<'2027-01-01'?'출발 준비 중':L.length?'새 분량 없는 날':nx.length?'쉬어 가는 날':'끝까지 함께 왔어요'}</div><p>${nx[0]?'다음은 '+fw(plan(nx[0]))+' '+full(nx[0])+'이에요.':skipped().length?'계획한 분량을 모두 읽었어요. 나중에 읽을 '+skipped().length+'회는 천천히 읽어도 괜찮아요.':''}</p></div>`;
  for(const i of td){const o=done(i),k=secOf(i);h+=`<div class="card read c${k}"><div class="tag"><span class="ic">${svg(k)}</span><span>${S[k][0]} ${i}회차<br><span class="dim">약 13분</span></span></div><div class="big">${full(i)}</div>${era(i)}${intro(i)}<div>${links(i)}</div><button class="chk ${o?'on':'go'}" data-c="${i}" aria-pressed="${!!o}">${o?'다 읽었어요':'읽었어요'}</button><div class="row"><button data-n="${i}">${st.notes[i]?'감사 보기':'한 줄 감사 쓰기'}</button>${o?`<button data-copy="${i}">나눔 문구 복사</button>`:''}</div></div>`}
  if(ex.length)h+=`<details class="card" ${exOpen?'open':''} id="ex"><summary>오늘 ${ex.length}회 더 읽었어요</summary>${ex.map(i=>item(i)).join('')}</details>`;
- if(needBk())h+='<div class="card bk"><h3>기록을 백업해 둘까요?</h3><p style="margin:6px 0 14px">기록은 이 휴대폰에만 있어요. 파일로 저장해 두면 휴대폰을 바꿔도 되찾을 수 있어요.</p><div class="row"><button class="go" data-bkgo>백업하기</button><button data-bkno>다음에</button></div></div>';
+ if(needBk())h+='<div class="card bk"><h3>기록을 백업해 둘까요?</h3><p style="margin:6px 0 14px">기록은 이 휴대폰에만 있어서 <b>'+LOSS+' 휴대폰을 바꾸면 모두 사라져요.</b> 파일로 저장해 두면 다시 불러올 수 있어요.</p><div class="row"><button class="go" data-bkgo>백업하기</button><button data-bkno>다음에</button><button data-bkhelp>복구 방법</button></div></div>';
  if(L.length){const sh=lateAll?L:L.slice(0,3);h+=`<div class="late"><h3>${L.length>6?'다시 시작해 볼까요?':L.length+'회분이 밀렸어요'}</h3><p style="margin:6px 0 4px">${L.length>6?'괜찮아요. 다 읽지 못했어도 오늘부터 다시 함께할 수 있어요.':'이미 읽었다면 체크하고, 아니면 계획을 다시 짜 보세요.'}</p>${sh.map(i=>item(i)).join('')}<div class="row" style="margin-top:12px"><button class="go" data-plan>${L.length>6?'오늘부터 다시 시작':'계획 다시 짜기'}</button>${L.length>3?`<button data-more>${lateAll?'접기':L.length-3+'개 더 보기'}</button>`:''}</div></div>`}
  const by={};all.forEach(i=>(by[plan(i)]??=[]).push(i));const w0=add(t,-dow(t));
  h+='<div class="card"><h3 style="margin-bottom:12px">이번 주</h3><div class="week">'+[...W].map((w,k)=>{const d=add(w0,k),r=by[d]||[],ok=r.length&&r.every(done),c=ok?'ok':r.some(i=>!done(i)&&!sk(i))&&d<t?'ms':'';return`<div>${w}<i class="${c} ${d==t?'td':''}" role="img" aria-label="${fm(d)} ${ok?'읽음':!r.length?'분량 없음':r.some(sk)?'나중에':d<t?'밀림':'예정'}">${ok?STAR:r.length?+d.slice(8):d<'2027-01-01'?'':'쉼'}</i></div>`}).join('')+'</div></div>';
@@ -448,7 +449,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(d.c){if(!done(+d.c))pop(b);toggle(+d.c)}else if(d.n)openNote(+d.n);
  else if('book'in d)openBook(parts(all.find(i=>plan(i)==today()&&!sk(i))||all.find(i=>!done(i))||1)[0].b);
  else if('era'in d)openEra(d.era?[+d.era]:all.filter(i=>plan(i)==today()));
- else if('bkgo'in d)backup();else if('bkno'in d)setting({bkNext:add(today(),7)});
+ else if('bkgo'in d)backup();else if('bkhelp'in d)openHelp();else if('bkno'in d)setting({bkNext:add(today(),7)});
  else if('plan'in d)openPlan();else if('more'in d){lateAll=!lateAll;render()}else if(d.f){filt=d.f;render()}else if(d.s){const k=+d.s;open.has(k)?open.delete(k):open.add(k);render()}
  else if(d.d){sel=d.d;render()}else if(d.st)setting({stamps:{...st.set.stamps,[d.st]:st.set.stamps?.[d.st]?false:today()}})
  else if(d.copy){const i=+d.copy,n=all.filter(done).length,m=`[구약여행 ${i}회차] ${full(i)} 읽었어요! (${n}/300)`+(st.notes[i]?'\n'+st.notes[i].t:'');shareText(m)}});
@@ -473,9 +474,13 @@ const isD=x=>typeof x=='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(U(x));
 function clean(o){const n={s:{},set:{},notes:{}};if(!o||typeof o.s!='object'||!o.s)throw 0;for(const i of all){const k='s'+secOf(i),d=o.s[k]?.[i],t=o.notes?.[i];if(isD(d))(n.s[k]??={})[i]=d;if(t&&typeof t.t=='string'&&t.t&&isD(t.d))n.notes[i]={t:t.t.slice(0,1000),d:t.d}}
  const q=o.set||{};if(Array.isArray(q.plan)&&q.plan.length==N&&q.plan.every(isD))n.set.plan=q.plan;if(Array.isArray(q.rest)&&q.rest.length<7&&q.rest.every(x=>Number.isInteger(x)&&x>=0&&x<7))n.set.rest=q.rest;if(Array.isArray(q.skip))n.set.skip=[...new Set(q.skip)].filter(i=>Number.isInteger(i)&&i>0&&i<=N);for(const k of['bk','bkNext'])if(isD(q[k]))n.set[k]=q[k];if(/^\d\d:\d\d$/.test(q.time))n.set.time=q.time;if(q.stamps&&typeof q.stamps=='object'){n.set.stamps={};for(let k=0;k<6;k++)if(isD(q.stamps[k]))n.set.stamps[k]=q.stamps[k]}return n}
 const saved=()=>{setting({bk:today(),bkNext:''});toast('백업 파일을 만들었어요')};
-backup=async()=>{const name='구약여행-백업-'+today()+'.json',text=JSON.stringify(st),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+backup=async()=>{const name=bkName(),text=JSON.stringify(st),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
  if(ios&&navigator.canShare){const f=new File([text],name,{type:'application/json'});if(navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return saved()}catch(e){if(e.name=='AbortError')return}}
- file(name,text,'application/json');saved()};$('bkOut').onclick=()=>backup();
+ file(name,text,'application/json');saved()};$('bkOut').onclick=()=>backup();function openHelp(){const a=!!window.Phone,li=x=>'<ol class="hp">'+x.map(y=>'<li>'+y+'</li>').join('')+'</ol>';
+$('helpBody').innerHTML='<p class="mh">1. 기록 저장하기</p>'+li(['<b>알림</b> 탭에서 <b>백업 파일 저장</b>을 눌러요.',a?'저장할 곳을 묻는 창에서 <b>저장</b>을 눌러요. 이름은 그대로 두면 돼요.':IOS?'공유 창에서 <b>파일에 저장</b>을 눌러요. 이름은 그대로 두면 돼요.':'파일이 <b>다운로드</b> 폴더에 바로 저장돼요.','저장한 파일을 카카오톡 <b>나와의 채팅</b>에도 보내 두면 휴대폰을 잃어버려도 안전해요.'])
++'<p class="hn">파일 이름 예시<br><b>'+bkName()+'</b></p><p class="mh">2. 기록 되찾기</p>'+li([a?'새 휴대폰에 구약여행 앱을 설치하고 열어요.':IOS?'새 아이폰에서 구약여행을 <b>홈 화면에 추가</b>하고, 그 아이콘으로 열어요.':'새 휴대폰에서 구약여행을 열어요.','카카오톡에 보내 둔 파일이라면 먼저 휴대폰에 저장해요.','<b>알림</b> 탭에서 <b>백업 불러오기</b>를 눌러요.','이름에 <b>구약여행</b>이 들어간 파일 중 <b>날짜가 가장 최근인 것</b>을 골라요.','“백업을 불러왔어요”가 나오면 끝이에요.'])
++'<p class="dim">불러오면 지금 기록 대신 파일 속 기록으로 바뀌어요. 잘못 골랐으면 바로 나오는 되돌리기를 누르세요. 파일은 눌러서 여는 것이 아니라 앱 안에서 불러와야 해요. 안드로이드와 아이폰끼리도 옮길 수 있어요.</p>';
+$('helpDlg').showModal();$('helpDlg').scrollTop=0}$('hx').onclick=()=>$('helpDlg').close();$('bkTxt').textContent='기록은 이 '+(IOS?'아이폰':'휴대폰')+'에만 저장돼요. '+LOSS+' 휴대폰을 바꾸면 사라지니 가끔 백업해 두세요.';
 $('bkIn').onclick=()=>$('bkFile').click();
 $('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const n=clean(JSON.parse(await f.text())),old=st,put=x=>{st=x;mem(KEY,st);render()};put(n);toast('백업을 불러왔어요. 지금까지 '+all.filter(done).length+'회',()=>put(old))}catch{toast('이 앱의 백업 파일이 아니에요')}};
 addEventListener('storage',e=>{if(e.key==KEY){st=mem(KEY)||{s:{},set:{},notes:{}};render()}});
