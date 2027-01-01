@@ -59,6 +59,7 @@ header .pct{font:400 30px/1.2 Jua,sans-serif}
 </svg><div id="say"></div><div id="lamb"></div></div></div></header>
 
 <main>
+<div id="andhint" class="wrap" hidden style="padding-bottom:0"><div class="late" style="margin:0"><h3>홈 화면에 아기 양을 둘까요?</h3><p style="margin:6px 0 12px">아이콘을 눌러 바로 열 수 있어요.</p><div class="row"><button class="go" id="homeGo">홈 화면에 추가</button><button id="homeNo">닫기</button></div></div></div>
 <div id="ioshint" class="wrap" hidden style="padding-bottom:0"><div class="late" style="margin:0"><h3>홈 화면에 먼저 추가해 주세요</h3><p style="margin:6px 0 12px">지금 체크한 기록은 홈 화면 앱으로 옮겨지지 않을 수 있어요.</p><a class="btn" href="index.html">추가 방법 보기</a></div></div>
 <div id="kakao" class="wrap" hidden style="padding-bottom:0"><div class="late" style="margin:0"><h3>다른 브라우저로 열어 주세요</h3><p style="margin:6px 0 12px">카카오톡 안에서 체크하면 기록이 따로 저장돼요. 크롬이나 사파리에서 열어 써 주세요.</p><a class="btn" id="kout" href="#">브라우저로 열기</a></div></div>
 <style>
@@ -187,9 +188,9 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;bo
 <section><h3>이미 읽은 분량 한꺼번에 체크</h3><div class="row"><label for="upto">1회차부터</label><input id="upto" type="number" inputmode="numeric" min="1" max="300" style="width:90px"><span>회차까지</span><button id="bulk">모두 체크</button></div></section>
 <section><h3>원래 읽기표 일정</h3><p class="dim">체크 기록은 그대로 두고 날짜만 교회 읽기표 일정(12월 16일 완독)으로 되돌려요.</p><div class="row"><button id="orig">원래 일정으로 되돌리기</button></div></section>
 <section><h3>기록 백업</h3><p id="bkTxt">기록은 이 휴대폰에만 저장돼요. 방문 기록을 지우거나 휴대폰을 바꾸면 사라지니 가끔 백업해 두세요.</p><div class="row"><button id="bkOut">백업 파일 저장</button><button id="bkIn">백업 불러오기</button><button data-bkhelp>저장·복구 방법 보기</button><input id="bkFile" type="file" accept=".json,application/json,application/octet-stream,text/plain" hidden></div><p class="dim" style="margin-top:10px">파일 이름은 오늘 날짜로 자동으로 정해져요.</p></section>
-<section><h3>홈 화면에 추가</h3><p>앱처럼 아이콘으로 열 수 있어요. 체크를 시작하기 전에 먼저 추가하는 것이 좋아요.</p><p class="dim" style="margin-top:6px">아이폰 사파리: 공유 버튼, 홈 화면에 추가<br>안드로이드 크롬: 오른쪽 위 메뉴, 홈 화면에 추가</p></section>
+<section id="homeSec"><h3>홈 화면에 추가</h3><div id="homeAnd" hidden><p>아이콘을 눌러 바로 열 수 있어요.</p><div class="row"><button class="go" id="homeSet">홈 화면에 추가</button></div></div><div id="homeIos"><p>아이폰은 체크를 시작하기 전에 먼저 추가해 주세요.</p><div class="row"><a class="btn" href="index.html">추가 방법 보기</a></div></div></section>
 <section><h3>함께 보면 좋은 영상</h3><div class="links"><a href="https://m.site.naver.com/1XBNo" target="_blank" rel="noopener">공동체성경읽기 드라마바이블</a><a href="https://m.site.naver.com/2n5up" target="_blank" rel="noopener">바이블프로젝트 구약개관</a><a href="https://m.site.naver.com/1XBMM" target="_blank" rel="noopener">성경읽기표 다운로드</a></div></section>
-<p class="dim" style="text-align:center;margin-top:18px">구약여행 버전 5.9</p></section>
+<p class="dim" style="text-align:center;margin-top:18px">구약여행 버전 6.0</p></section>
 </main>
 
 <style>
@@ -206,7 +207,7 @@ dialog .end{display:flex;justify-content:flex-end;gap:10px;margin:18px 0 4px}
 </style>
 <nav aria-label="화면"><div id="nav"></div></nav>
 <div id="toast" role="status" hidden><span></span><button>실행취소</button></div>
-<dialog id="helpDlg" aria-labelledby="hh"><style>.hp{margin:6px 0 14px;padding-left:22px}.hp li{margin:7px 0;line-height:1.6}.hn{background:var(--line);border-radius:16px;padding:10px 14px;margin:0 0 20px;word-break:break-all}#helpDlg .mh{font-size:1.1em;margin-top:14px}</style><h2 id="hh">기록 저장과 복구 방법</h2><div id="helpBody"></div><div class="end"><button id="hx">닫기</button></div></dialog><dialog id="noteDlg" aria-labelledby="nh"><h2 id="nh"></h2><textarea id="noteText" maxlength="1000" aria-label="한 줄 감사" placeholder="오늘 말씀에서 받은 은혜를 적어 보세요"></textarea><div class="end"><button id="nx">닫기</button><button class="go" id="ns">저장</button></div></dialog>
+<dialog id="helpDlg" aria-labelledby="hh"><style>.hp{margin:6px 0 14px;padding-left:22px}.hp li{margin:7px 0;line-height:1.6}.hn{background:var(--line);border-radius:16px;padding:10px 14px;margin:0 0 20px;word-break:break-all}#helpDlg .mh{font-size:1.1em;margin-top:14px}</style><h2 id="hh">기록 저장과 복구 방법</h2><div id="helpBody"></div><div class="end"><button id="hx">닫기</button></div></dialog><dialog id="homeDlg" aria-labelledby="hmh"><style>.hs{list-style:none;margin:14px 0 10px;padding:0;counter-reset:n}.hs li{counter-increment:n;display:grid;grid-template-columns:36px minmax(0,1fr) 46px;gap:12px;align-items:center;padding:12px 0;min-height:70px}.hs li+li{border-top:2px solid var(--line)}.hs li::before{content:counter(n);width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--ink0);display:grid;place-items:center;font:18px Jua,sans-serif}.hs svg,.hs img{width:46px;height:46px;border-radius:14px}.hs svg{padding:10px;background:#c5e6ff;fill:none;stroke:#3d2c4e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hbig{width:100%;min-height:58px;font-size:20px;margin-top:14px}#homeDlg .mh{font:400 17px/1.3 Jua,sans-serif}</style><h2 id="hmh">홈 화면에 추가하기</h2><div id="homeBody" style="margin-top:8px"></div><div class="end"><button id="homeX">닫기</button></div></dialog><dialog id="noteDlg" aria-labelledby="nh"><h2 id="nh"></h2><textarea id="noteText" maxlength="1000" aria-label="한 줄 감사" placeholder="오늘 말씀에서 받은 은혜를 적어 보세요"></textarea><div class="end"><button id="nx">닫기</button><button class="go" id="ns">저장</button></div></dialog>
 <dialog id="bkDlg" aria-labelledby="bh"><div class="row" style="justify-content:space-between"><h2 id="bh">책 소개</h2><select id="bkSel" aria-label="책 고르기"></select></div><div id="bkBody"></div><div class="end"><button id="bx">닫기</button></div></dialog>
 <dialog id="eraDlg" aria-labelledby="eh"><h2 id="eh">성경 연대기</h2><p class="dim" style="margin-top:6px">분홍색이 읽는 곳의 시대예요.</p><ol id="eraList"></ol><p class="dim">책의 자리는 지구촌교회 연대기순 읽기표를 따랐고, 역대상·하는 내용에 맞는 때에 나눠 넣었어요. 욥기, 요엘, 오바댜처럼 시기에 여러 의견이 있는 책도 있어요.</p><div class="links" style="margin-top:12px"><a href="https://www.bskorea.or.kr/prog/read3_3.php" target="_blank" rel="noopener">대한성서공회 성경지도 더 보기</a></div><div class="end"><button id="ex2">닫기</button></div></dialog>
 <dialog id="planDlg" aria-labelledby="ph"><h2 id="ph">남은 계획 다시 짜기</h2><p class="dim" style="margin-top:6px">체크한 기록은 그대로 있고, 안 읽은 회차의 날짜만 바뀌어요.</p><p class="dim" id="snote" hidden></p><div id="opts"></div><div class="end"><button id="px">닫기</button><button class="go" id="pa">이 계획으로 바꾸기</button></div></dialog>
@@ -496,6 +497,20 @@ if(/KAKAOTALK/i.test(navigator.userAgent)){$('kakao').hidden=false;$('kout').hre
 else if((/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)&&!navigator.standalone)$('ioshint').hidden=false;
 const remId=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'remIos':/Android/i.test(navigator.userAgent)?'remAnd':'';if(remId){$(remId).hidden=false;$('calSec').hidden=true;document.querySelectorAll('.calShow').forEach(b=>b.onclick=()=>{$('calSec').hidden=false;b.parentNode.hidden=true;$('calSec').scrollIntoView({behavior:'smooth',block:'center'})})}
 let can=false;try{localStorage.setItem(KEY+'t','1');can=localStorage.getItem(KEY+'t')=='1';localStorage.removeItem(KEY+'t')}catch{}
+/* 안드로이드 웹: 홈 화면에 추가 */
+{const ua=navigator.userAgent,AND=/Android/i.test(ua),SS=/SamsungBrowser/i.test(ua),inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua),alone=navigator.standalone||matchMedia('(display-mode: standalone)').matches,HK=KEY+'home';let ev=null;
+const off=()=>{try{return localStorage.getItem(HK)}catch{}},hush=()=>{try{localStorage.setItem(HK,'1')}catch{}$('andhint').hidden=true},
+ic=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>',dots=ic('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/>'),bars=ic('<path d="M4 7h16M4 12h16M4 17h16"/>'),plus=ic('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'),house=ic('<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>'),lambI='<img src="guyak-icon.png" alt="">',
+li=x=>'<ol class="hs">'+x.map(([t,i])=>'<li><span>'+t+'</span>'+i+'</li>').join('')+'</ol>';
+const draw=()=>{$('homeBody').innerHTML=(ev?'<p>버튼을 누르고, 나오는 창에서 <b>설치</b>나 <b>추가</b>를 눌러요.</p><button class="go hbig" id="homeNow">바로 추가하기</button><p class="mh" style="margin-top:20px">버튼이 안 될 때</p>':'<p>세 번만 누르면 아기 양 아이콘이 생겨요.</p>')
++(SS?li([['화면 <b>오른쪽 아래</b>의 메뉴를 눌러요',bars],['<b>현재 페이지 추가</b>를 누르고 <b>홈 화면</b>을 골라요',house],['<b>추가</b>를 누르면 아기 양이 생겨요',lambI]]):li([['화면 <b>오른쪽 위</b>의 점 세 개를 눌러요',dots],['<b>홈 화면에 추가</b>를 눌러요',plus],['<b>설치</b>나 <b>추가</b>를 누르면 아기 양이 생겨요',lambI]]))
++'<p class="dim">메뉴가 다르게 보이면 ‘홈 화면’이 들어간 이름을 찾아 보세요. 지금까지 체크한 기록은 그대로 이어져요.</p>';
+if(ev)$('homeNow').onclick=go};
+const show=()=>{draw();if(!$('homeDlg').open)$('homeDlg').showModal();$('homeDlg').scrollTop=0},
+go=async()=>{if(!ev)return show();const e=ev;ev=null;let ok=false;try{await e.prompt();ok=(await e.userChoice).outcome=='accepted'}catch{return show()}if(ok){hush();if($('homeDlg').open)$('homeDlg').close();toast('추가하고 있어요. 잠시 뒤 홈 화면에서 아기 양을 찾아 보세요')}else if($('homeDlg').open)draw()};
+addEventListener('beforeinstallprompt',e=>{if(!AND)return;e.preventDefault();ev=e;if($('homeDlg').open)draw()});addEventListener('appinstalled',hush);
+$('homeX').onclick=()=>$('homeDlg').close();$('homeGo').onclick=$('homeSet').onclick=go;$('homeNo').onclick=()=>{hush();toast('알림 탭에서 언제든 추가할 수 있어요')};
+if(alone)$('homeSec').hidden=true;else if(AND&&!inApp){$('homeAnd').hidden=false;$('homeIos').hidden=true;if(!off())$('andhint').hidden=false;if(location.hash=='#home'){history.replaceState(null,'',location.pathname);setTimeout(show,150)}}else if(!IOS)$('homeIos').hidden=$('homeAnd').hidden=false;}
 ready=can;status(can?'':'이 브라우저에서는 저장할 수 없어요. 시크릿 모드를 끄고 열어 주세요.');render();
 navigator.storage?.persist?.().catch(()=>{});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 

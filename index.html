@@ -32,9 +32,10 @@ li svg{width:44px;height:44px;padding:9px;border-radius:14px;background:#c5e6ff;
 <div id="art"><svg class="l" viewBox="0 0 760 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92Q150 30 330 84T760 60V190H0Z" fill="#c5edbf"/><path d="M0 140Q210 90 420 124T760 112V190H0Z" fill="#a5dfae"/></svg><div id="lamb"></div></div></header>
 <main>
 <section class="card" id="kakao" hidden><h2>브라우저로 열어 주세요</h2><p>지금은 카카오톡 안에서 보고 있어요. 밖으로 나가야 설치할 수 있어요.</p><a class="b" id="out" href="#">브라우저로 열기</a><p class="s">버튼이 안 되면 화면 구석의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.</p></section>
-<section class="card" id="android" hidden><h2>안드로이드</h2><p>정한 시각에 그날 읽을 본문을 알려 주는 앱이에요.</p>
+<section class="card" id="android" hidden><h2>안드로이드 앱</h2><p>정한 시각에 그날 읽을 본문을 알려 주는 앱이에요.</p>
 <a class="b" id="apk" href="#">앱 다운로드</a><p class="s" id="apkHelp">내려받은 파일을 열고, 안내가 나오면 ‘이번 설치 허용’을 선택해 주세요. 스토어를 거치지 않은 앱이라 경고가 나올 수 있어요.</p>
-<button class="b" id="pwa" hidden>홈 화면에 설치</button><a class="t" href="app.html">설치하지 않고 웹에서 쓰기</a></section>
+</section>
+<section class="card" id="web" hidden><h2>앱 설치 없이 쓰기</h2><p>홈 화면에 아이콘을 두고 웹으로 써요. 매일 알림은 앱에서만 울려요.</p><a class="b" id="pwa" href="app.html#home" style="background:#ffd25e;box-shadow:0 6px 0 #dba93a">홈 화면에 추가</a><a class="t" href="app.html">추가하지 않고 바로 열기</a></section>
 <section class="card" id="ios" hidden><h2>아이폰</h2><p>홈 화면에 추가하면 앱처럼 쓸 수 있어요.</p>
 <ol><li><span>사파리에서 <b>공유</b> 버튼을 눌러요</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></li>
 <li><span>목록을 내려 <b>홈 화면에 추가</b>를 눌러요</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></li>
@@ -56,9 +57,9 @@ const $=i=>document.getElementById(i),ua=navigator.userAgent,ios=/iPhone|iPad|iP
 $('lamb').innerHTML=lamb('hi');
 if(/KAKAOTALK/i.test(ua)){$('kakao').hidden=false;$('out').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 else if(ios)$('ios').hidden=false;
-else if(and)$('android').hidden=false;
-else for(const k of['pc','android','ios'])$(k).hidden=false;
+else if(and)$('android').hidden=$('web').hidden=false;
+else for(const k of['pc','android','web','ios'])$(k).hidden=false;
 let u=String(window.APK_URL||'').trim();const g=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);if(g)u='https://drive.google.com/uc?export=download&id='+g[1];
 const ok=/^https:\/\//.test(u)||/^[\w./-]+\.apk$/.test(u);if(ok)$('apk').href=u;else $('apk').hidden=$('apkHelp').hidden=true;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(ok||!and)return;$('pwa').hidden=false;$('pwa').onclick=()=>{e.prompt();$('pwa').hidden=true}});
+addEventListener('beforeinstallprompt',e=>{if(!and)return;e.preventDefault();let p=e;$('pwa').onclick=async c=>{if(!p)return;c.preventDefault();const q=p;p=null;try{await q.prompt();if((await q.userChoice).outcome=='accepted'){$('pwa').hidden=true;$('web').querySelector('p').innerHTML='<b>추가하고 있어요.</b> 잠시 뒤 홈 화면에서 아기 양을 눌러 시작해요.'}}catch{location.href='app.html#home'}}});
 }</script></body></html>
