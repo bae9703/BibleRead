@@ -6,8 +6,9 @@
 <meta name="claude:search" content="2027년 구약 통독을 위한 성경 읽기 앱. 아기 양과 함께 300회차 읽기표를 매일 체크하고, 밀리면 네 가지 방법으로 남은 계획을 다시 짜고, 알림을 맞추고, 구간별 완독 도장과 한 줄 감사를 모은다. 파스텔 초원과 둥근 카드로 된 귀여운 화면. Bible reading plan tracker, 성경 통독표, 습관 체크.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--ink0:#3d2c4e;--sky:light-dark(#bfe6ff,#1d2547);--hill:light-dark(#a5dfae,#2c5450);--hill2:light-dark(#c5edbf,#234545);--bg:light-dark(#edf8ea,#151c33);--card:light-dark(#fff,#222b4a);--ink:light-dark(#3d2c4e,#f5efff);--dim:light-dark(#6f6080,#b9b3d3);--line:light-dark(#ece6f2,#36406a);--soft:light-dark(#fff0e9,#3a2f4c);--blue:light-dark(#4b62b8,#abc0ff);--red:light-dark(#b83a2c,#ffab9c);--pink:#ff9f8c;--pinkd:#e27a66;--sun:#ffd25e}
+:root{color-scheme:light dark;--ink0:#3d2c4e;--sky:light-dark(#bfe6ff,#1d2547);--hill:light-dark(#a5dfae,#2c5450);--hill2:light-dark(#c5edbf,#234545);--bg:light-dark(#edf8ea,#151c33);--card:light-dark(#fff,#222b4a);--ink:light-dark(#3d2c4e,#f5efff);--dim:light-dark(#6f6080,#b9b3d3);--line:light-dark(#ece6f2,#36406a);--soft:light-dark(#fff0e9,#3a2f4c);--blue:light-dark(#4b62b8,#abc0ff);--red:light-dark(#b83a2c,#ffab9c);--pink:#ff9f8c;--pinkd:#e27a66;--sun:#ffd25e;--ring:light-dark(#d9cfe4,#56608c);--say:light-dark(#fff,#3a4674)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#fff,#000)){:root,:root[data-theme]{color-scheme:light;--sky:#bfe6ff;--hill:#a5dfae;--hill2:#c5edbf;--bg:#edf8ea;--card:#fff;--ink:#3d2c4e;--dim:#6f6080;--line:#ece6f2;--soft:#fff0e9;--blue:#4b62b8;--red:#b83a2c;--ring:#d9cfe4;--say:#fff}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;overflow-x:clip;word-break:keep-all;padding-bottom:116px}
 h1,h2,h3,.big,.jua{font-family:Jua,"Noto Sans CJK KR",sans-serif;font-weight:400;line-height:1.2;margin:0}
@@ -42,8 +43,8 @@ header .pct{font:400 30px/1.2 Jua,sans-serif}
 #lamb svg{display:block;width:100%}
 #lamb.hop{animation:hop .5s ease-out 2}
 @keyframes bob{50%{transform:scale(1.025,.975)}}@keyframes hop{40%{transform:translateY(-26px) scale(.97,1.04)}}
-#say{position:absolute;left:0;top:14px;width:calc(100% - 172px);max-width:300px;background:light-dark(#fff,#3a4674);border-radius:22px;padding:13px 16px;font:400 18px/1.35 Jua,sans-serif}
-#say::after{content:"";position:absolute;right:-11px;bottom:20px;border:8px solid transparent;border-left:14px solid light-dark(#fff,#3a4674);border-right:0}
+#say{position:absolute;left:0;top:14px;width:calc(100% - 172px);max-width:300px;background:var(--say);border-radius:22px;padding:13px 16px;font:400 18px/1.35 Jua,sans-serif}
+#say::after{content:"";position:absolute;right:-11px;bottom:20px;border:8px solid transparent;border-left:14px solid var(--say);border-right:0}
 .star{display:none}:root[data-theme=dark] .star{display:block}:root[data-theme=dark] .day{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .star{display:block}:root:not([data-theme=light]) .day{display:none}}
 </style>
@@ -77,7 +78,7 @@ button.chk.go{box-shadow:0 6px 0 var(--pinkd)}button.chk.go:active{box-shadow:0 
 .item{display:flex;align-items:center;gap:10px;min-height:62px}.item+.item{border-top:2px solid var(--line)}
 .item>div{flex:1}.item button.n{background:none;color:var(--blue);padding:8px 2px;font-size:15px}
 .box{flex:none;width:44px;height:44px;padding:0;background:none;display:grid;place-items:center}
-.box i{width:30px;height:30px;border:3px solid light-dark(#d9cfe4,#56608c);border-radius:50%;display:grid;place-items:center}
+.box i{width:30px;height:30px;border:3px solid var(--ring);border-radius:50%;display:grid;place-items:center}
 .box[aria-pressed=true] i{background:var(--pink);border-color:var(--pink)}
 .box[aria-pressed=true] i::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3.500px 3.500px 0;border-radius:2px;transform:translateY(-2px) rotate(45deg)}
 .opt{display:block;background:var(--bg);border:3px solid transparent;border-radius:20px;padding:13px 14px;margin-top:10px;cursor:pointer}
