@@ -138,7 +138,7 @@ button.chk.go{box-shadow:0 6px 0 var(--pinkd)}button.chk.go:active{box-shadow:0 
 <div class="stamps" id="stamps"></div><h2>한 줄 감사</h2><div id="notes"></div></section>
 
 <style>
-#v-set section{background:var(--card);border-radius:28px;padding:20px 18px;margin-top:14px}#v-set h3{margin-bottom:8px}#v-set .row{margin-top:12px}
+#v-set section{background:var(--card);border-radius:28px;padding:20px 18px;margin-top:14px}#v-set h3{margin-bottom:8px}#v-set .row{margin-top:12px}.stp{list-style:none;margin:14px 0 10px;padding:0;counter-reset:n}.stp li{counter-increment:n;display:block;position:relative;padding:5px 0 13px 46px;min-height:46px}.stp li::before{content:counter(n);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--ink0);display:grid;place-items:center;font:17px Jua,sans-serif}
 #v-set .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .days label{display:grid;place-items:center;height:44px;border-radius:14px;background:var(--bg);cursor:pointer}
 .days input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
@@ -146,7 +146,16 @@ button.chk.go{box-shadow:0 6px 0 var(--pinkd)}button.chk.go:active{box-shadow:0 
 a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:16px;text-decoration:none}
 </style>
 <section id="v-set" class="wrap" hidden><h2>알림과 설정</h2>
-<section><h3>매일 읽기 알림</h3><p>알림은 휴대폰 캘린더가 울려 줘요. 시각을 고르고 아래에서 한 가지를 선택하세요.</p>
+<section id="remIos" hidden><h3>매일 읽기 알림</h3><p>아이폰의 <b>미리 알림</b> 앱에 한 번만 만들어 두면 매일 알려 줘요.</p>
+<ol class="stp"><li>미리 알림 앱에서 새 항목으로 <b>성경 읽기</b>를 적어요</li><li>항목 옆 <b>ⓘ</b>를 눌러 날짜와 시간을 켜고, 읽을 시각을 골라요</li><li>반복에서 <b>사용자화 → 매주</b>를 누르고 <b class="remDays"></b>을 골라요</li><li>알림이 오면 홈 화면의 <b>아기 양</b>을 열어 읽고, 미리 알림에서는 완료를 눌러요</li></ol>
+<p class="dim">iOS 버전에 따라 메뉴 이름이 조금 다를 수 있어요.</p><div class="row"><button class="calShow">캘린더로 받고 싶어요</button></div></section>
+<section id="remAnd" hidden><h3>매일 읽기 알림</h3><p><b>앱을 설치하면</b> 정한 시각에 그날 읽을 본문까지 알려 줘요. 이미 읽은 날에는 울리지 않아요.</p>
+<div class="row"><a class="btn" href="guyak-app.apk">앱 다운로드</a></div>
+<p class="dim" style="margin-top:12px">웹에서 체크한 기록은 아래 ‘백업 파일 저장’으로 저장한 뒤, 앱의 알림 탭에서 ‘백업 불러오기’로 옮길 수 있어요.</p>
+<h3 style="margin-top:22px">웹으로 계속 쓴다면</h3><p>휴대폰 시계 앱에 반복 알람을 하나 만들어 두세요.</p>
+<ol class="stp"><li>시계 앱의 <b>알람</b>에서 새 알람을 만들고 읽을 시각을 골라요</li><li>반복 요일로 <b class="remDays"></b>을 골라요</li><li>알람 이름에 <b>성경 읽기</b>를 적고 저장해요</li></ol>
+<div class="row"><button class="calShow">캘린더로 받고 싶어요</button></div></section>
+<section id="calSec"><h3>매일 읽기 알림</h3><p>알림은 휴대폰 캘린더가 울려 줘요. 시각을 고르고 아래에서 한 가지를 선택하세요.</p>
 <div class="row"><label for="time">알림 시각</label><input id="time" type="time" value="07:00"></div>
 <div class="row"><a class="btn" id="gcal" target="_blank" rel="noopener">구글 캘린더에 반복 일정 추가</a></div><p class="dim" style="margin-top:6px">쉬는 요일을 빼고 매일 같은 시각에 반복돼요. 저장하기 전에 알림을 ‘일정 시작 시간’으로 맞춰 주세요.</p>
 <div class="row"><button id="ics">날짜별 본문이 적힌 캘린더 파일(.ics) 저장</button></div><p class="dim" style="margin-top:6px">그날 읽을 본문이 일정 제목에 들어가요. 계획을 다시 짜면 새로 저장해야 해요.</p></section>
@@ -247,7 +256,7 @@ function vCal(){const t=today(),[y,m]=mon.split('-').map(Number),f=mon+'-01',len
  $('cal').innerHTML=h;const r=by[sel]||[];$('dayBody').innerHTML=`<h3>${fw(sel)}</h3>`+(r.length?r.map(i=>item(i,S[secOf(i)][0]+(done(i)?' · '+fm(done(i))+' 읽음':''))).join(''):'<p class="dim" style="margin-top:8px">읽을 분량이 없는 날이에요.</p>')}
 function vStamp(){const g=st.set.stamps||{};$('stamps').innerHTML=S.map((s,k)=>{const t=s[2]-s[1]+1,d=all.slice(s[1]-1,s[2]).filter(done).length,f=d==t;return`<div class="st c${k}"><div class="ring ${f?'full':''}"><svg class="sc" viewBox="0 0 100 100" aria-hidden="true"><path d="${SCAL}"/></svg>${svg(k,'pi')}</div><h3>${s[0]}</h3><p class="dim">${f?'완독했어요':d+'/'+t+' · '+fm(ORIG[s[2]])+'까지'}</p>${f?`<button data-st="${k}" aria-pressed="${!!g[k]}" style="margin-top:8px">${g[k]?'교회 도장 받음':'도장 받았어요'}</button>`:''}</div>`}).join('');
  const ns=Object.entries(st.notes).sort((a,b)=>b[1].d<a[1].d?-1:b[1].d>a[1].d?1:b[0]-a[0]);$('notes').innerHTML=ns.length?ns.map(([i,n])=>`<div class="note"><p class="dim">${esc(n.d)} · ${full(+i)}</p><p>${esc(n.t)}</p><button data-n="${+i}" style="margin-top:8px">고치기</button></div>`).join(''):'<p style="margin-top:10px">아직 적은 감사가 없어요. 오늘 화면의 ‘한 줄 감사 쓰기’로 시작해 보세요.</p>'}
-function vSet(){$('time').value=time();$('rest').innerHTML=[...W].map((w,k)=>`<label><input type="checkbox" value="${k}" ${rest().includes(k)?'checked':''}>${w}</label>`).join('');link()}
+function vSet(){$('time').value=time();$('rest').innerHTML=[...W].map((w,k)=>`<label><input type="checkbox" value="${k}" ${rest().includes(k)?'checked':''}>${w}</label>`).join('');document.querySelectorAll('.remDays').forEach(e=>e.textContent=[1,2,3,4,5,6,0].filter(k=>!rest().includes(k)).map(k=>W[k]).join('·')+'요일');link()}
 function link(){const t=today(),rs=rest(),z=time().replace(':','');let d=t<'2027-01-01'?'2027-01-01':t;if(rs.length<7)while(rs.includes(dow(d)))d=add(d,1);const c=d.replace(/-/g,''),m=+z.slice(0,2)*60+ +z.slice(2)+15,ed=(m>=1440?add(d,1):d).replace(/-/g,''),e=p2(Math.floor(m/60)%24)+p2(m%60),end=all.reduce((a,i)=>plan(i)>a?plan(i):a,t).replace(/-/g,'');
  const u=new URLSearchParams({action:'TEMPLATE',text:'구약여행 성경 읽기',details:'오늘 분량을 읽고 읽기표에 체크하기',ctz:'Asia/Seoul',dates:c+'T'+z+'00/'+ed+'T'+e+'00',recur:'RRULE:FREQ=WEEKLY;BYDAY='+['SU','MO','TU','WE','TH','FR','SA'].filter((_,k)=>!rs.includes(k)).join()+';UNTIL='+end+'T145959Z'});$('gcal').href='https://calendar.google.com/calendar/render?'+u}
 function ics(){const by={},z=time().replace(':','')+'00';all.forEach(i=>{if(!done(i)&&plan(i)>=today())(by[plan(i)]??=[]).push(i)});const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//guyak2027//KO','CALSCALE:GREGORIAN'],X=s=>s.replace(/[,;\\]/g,'\\$&');
@@ -300,6 +309,7 @@ $('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
 addEventListener('storage',e=>{if(e.key==KEY){st=mem(KEY)||{s:{},set:{},notes:{}};render()}});
 if(/KAKAOTALK/i.test(navigator.userAgent)){$('kakao').hidden=false;$('kout').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
 else if((/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)&&!navigator.standalone)$('ioshint').hidden=false;
+const remId=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'remIos':/Android/i.test(navigator.userAgent)?'remAnd':'';if(remId){$(remId).hidden=false;$('calSec').hidden=true;document.querySelectorAll('.calShow').forEach(b=>b.onclick=()=>{$('calSec').hidden=false;b.parentNode.hidden=true;$('calSec').scrollIntoView({behavior:'smooth',block:'center'})})}
 let can=false;try{localStorage.setItem(KEY+'t','1');can=localStorage.getItem(KEY+'t')=='1';localStorage.removeItem(KEY+'t')}catch{}
 ready=can;status(can?'':'이 브라우저에서는 저장할 수 없어요. 시크릿 모드를 끄고 열어 주세요.');render();
 navigator.storage?.persist?.().catch(()=>{});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
