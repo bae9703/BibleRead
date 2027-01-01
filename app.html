@@ -135,7 +135,19 @@ button.chk.go{box-shadow:0 6px 0 var(--pinkd)}button.chk.go:active{box-shadow:0 
 .note{background:var(--card);border-radius:24px;padding:16px 18px;margin-top:12px}.note p{overflow-wrap:anywhere;white-space:pre-wrap}
 </style>
 <section id="v-stamp" class="wrap" hidden><h2>완독 도장</h2><p class="dim" style="margin-top:6px">구간을 다 읽으면 도장이 색을 입어요. 실제 도장은 양 채플 안내데스크(수지 1층, 분당 8층)에서 찍고 표시해 두세요.</p>
-<div class="stamps" id="stamps"></div><h2>한 줄 감사</h2><div id="notes"></div></section>
+<div class="stamps" id="stamps"></div></section>
+<style>
+details.in{background:var(--c);color:var(--ink0);border-radius:20px;padding:2px 16px;margin:14px 0}details.in+details.in{margin-top:-4px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;font:400 18px/1.3 Jua,sans-serif}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2.500px 2.500px 0;transform:translateY(-3px) rotate(45deg)}details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+details.in p{font-size:16px;padding-bottom:8px}details.in p:last-child{padding-bottom:14px}
+details.card{padding-block:8px}.bk{background:#ffe7a0;color:var(--ink0)}.bk button:not(.go){background:#fff8}
+#nq{width:100%;margin:14px 0 10px;background:var(--card);border-color:transparent;border-radius:18px;min-height:50px}
+#notes h3{margin:22px 4px 0}.note .tx{font-size:17px;margin-top:10px}.note .ft{display:flex;align-items:center;gap:10px}.note .ft>span:nth-child(2){flex:1;line-height:1.35}.note button{background:none;color:var(--blue);padding:6px}
+</style>
+<section id="v-note" class="wrap" hidden><div class="row" style="justify-content:space-between"><h2>한 줄 감사</h2><span class="dim" id="nc"></span></div>
+<input id="nq" type="search" placeholder="감사나 책 이름 찾기" aria-label="한 줄 감사 찾기">
+<div class="row"><button class="go" id="nw">감사 쓰기</button><button id="nall">모두 복사</button></div><div id="notes"></div></section>
 
 <style>
 #v-set section{background:var(--card);border-radius:28px;padding:20px 18px;margin-top:14px}#v-set h3{margin-bottom:8px}#v-set .row{margin-top:12px}.stp{list-style:none;margin:14px 0 10px;padding:0;counter-reset:n}.stp li{counter-increment:n;display:block;position:relative;padding:5px 0 13px 46px;min-height:46px}.stp li::before{content:counter(n);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--ink0);display:grid;place-items:center;font:17px Jua,sans-serif}
@@ -171,7 +183,7 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;bo
 
 <style>
 nav{position:fixed;inset:auto 0 0;padding:0 12px 12px;z-index:5;pointer-events:none;background:linear-gradient(transparent,var(--bg) 60%)}
-nav div{pointer-events:auto;max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-radius:28px;padding:7px;box-shadow:0 6px 24px #3d2c4e2b}
+nav div{pointer-events:auto;max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-radius:28px;padding:7px;box-shadow:0 6px 24px #3d2c4e2b}
 nav button{background:none;border-radius:22px;padding:7px 2px 6px;font-size:13px;min-height:58px;color:var(--dim)}
 nav svg{display:block;margin:0 auto 1px;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 nav [aria-current]{color:var(--ink0);font-weight:700;background:var(--sun)}nav [aria-current] svg{fill:#fff}
@@ -197,6 +209,45 @@ const SCAL='M50 4'+Array.from({length:14},(_,i)=>{const a=(i+1)/14*2*Math.PI;ret
 const lamb=m=>{const w=[[34,72,21],[46,52,22],[72,42,24],[98,52,22],[110,72,21],[98,92,20],[72,97,22],[46,92,20]],W2=(f,y)=>`<g fill="${f}">${w.map(c=>`<circle cx="${c[0]}" cy="${c[1]+y}" r="${c[2]}"/>`).join('')}<circle cx="72" cy="${72+y}" r="32"/></g>`,
  E=m=='joy'?'<path d="M54 74q5-7 10 0M80 74q5-7 10 0" fill="none" stroke="#3d2c4e" stroke-width="3.500" stroke-linecap="round"/>':m=='zz'?'<path d="M54 72q5 5 10 0M80 72q5 5 10 0" fill="none" stroke="#3d2c4e" stroke-width="3.500" stroke-linecap="round"/>':'<g fill="#3d2c4e"><circle cx="59" cy="72" r="4.600"/><circle cx="85" cy="72" r="4.600"/></g><g fill="#fff"><circle cx="60.800" cy="70.300" r="1.600"/><circle cx="86.800" cy="70.300" r="1.600"/></g>';
  return`<svg viewBox="0 0 144 132" aria-hidden="true"><g fill="#6b5479"><rect x="46" y="104" width="13" height="24" rx="6.500"/><rect x="85" y="104" width="13" height="24" rx="6.500"/></g>${W2('#dccff0',4)}${W2('#fff',0)}<g fill="#f5c3b3"><ellipse cx="38" cy="66" rx="13" ry="7.500" transform="rotate(-24 38 66)"/><ellipse cx="106" cy="66" rx="13" ry="7.500" transform="rotate(24 106 66)"/></g><ellipse cx="72" cy="75" rx="29" ry="25" fill="#ffe4d8"/><g fill="#fff"><circle cx="56" cy="51" r="10"/><circle cx="72" cy="47" r="12"/><circle cx="88" cy="51" r="10"/></g>${E}<g fill="#ffa9a0" opacity=".8"><ellipse cx="51" cy="82" rx="5.500" ry="3.800"/><ellipse cx="93" cy="82" rx="5.500" ry="3.800"/></g><path d="M69 79h6l-3 3.500Z" fill="#e27a66" stroke="#e27a66" stroke-width="1.500" stroke-linejoin="round"/><path d="${m=='joy'?'M66 86q6 8 12 0Z':'M67 86q2.500 3 5 0 2.500 3 5 0'}" fill="${m=='joy'?'#e27a66':'none'}" stroke="#3d2c4e" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 98q20 11 40 0" fill="none" stroke="#ff9f8c" stroke-width="6" stroke-linecap="round"/><circle cx="72" cy="107" r="6.500" fill="#ffd25e"/><path d="M72 107v3" stroke="#3d2c4e" stroke-width="2" stroke-linecap="round"/></svg>`};
+const INTRO={창:['세상과 이스라엘의 시작 이야기예요. 11장까지는 창조와 타락, 홍수와 바벨탑을, 12장부터는 아브라함과 이삭, 야곱, 요셉을 따라가요.','사람이 등을 돌려도 먼저 찾아오시고, 약속을 잊지 않으시는 분이에요.','사람은 자꾸 넘어지는데도 약속을 이어 가시는 하나님을 찾아보세요.'],
+출:['이집트에서 종살이하던 이스라엘이 구원받고, 시내산에서 하나님과 언약을 맺어요.','고통받는 백성의 부르짖음을 들으시고, 구해 내어 함께 사시는 분이에요.','25장부터 성막 이야기가 길게 나와요. 하나님이 백성 가운데 머물려 하신다는 점을 떠올리며 읽어 보세요.'],
+레:['제사와 정결, 절기에 관한 규례를 모은 책이에요. 거룩하신 하나님과 함께 살아가는 길을 알려 줘요.','거룩하시며, 죄 있는 백성이 가까이 나아올 길을 열어 주시는 분이에요.','낯선 규정은 다 이해하지 못해도 괜찮아요. ‘거룩’이라는 말이 얼마나 자주 나오는지 눈여겨보세요.'],
+민:['시내산을 떠난 이스라엘이 광야를 지나 약속의 땅 앞에 이르기까지의 이야기예요.','불평하는 백성을 꾸짖으시면서도 광야 길을 끝까지 데려가시는 분이에요.','명단과 숫자는 가볍게 넘기고, 백성의 불평과 하나님의 인내를 따라가 보세요.'],
+신:['약속의 땅을 앞에 두고 모세가 다음 세대에게 전한 마지막 설교예요.','마음을 다한 사랑을 원하시고, 백성이 생명을 택하기를 바라시는 분이에요.','‘기억하라’는 당부와, 하나님을 사랑하라는 6장의 말씀을 찾아보세요.'],
+수:['여호수아의 인도로 이스라엘이 가나안에 들어가 땅을 나누는 이야기예요.','하신 약속을 하나도 빠뜨리지 않고 이루시는 분이에요.','13–21장은 땅을 나누는 목록이에요. 가볍게 읽고 24장의 결단에 머물러 보세요.'],
+삿:['왕이 없던 시대에 죄와 고통, 부르짖음과 구원이 되풀이돼요.','거듭 떠나는 백성의 부르짖음에도 다시 구원자를 보내시는 분이에요.','뒤로 갈수록 어둡고 폭력적인 장면이 나와요. 아이와 함께 읽는다면 먼저 살펴봐 주세요.'],
+룻:['사사 시대에 모압 여인 룻이 시어머니 나오미와 함께 베들레헴으로 와서 살아가는 이야기예요.','이름 없는 사람들의 일상 속에서 조용히 일하시는 분이에요.','평범한 사람들의 따뜻한 마음이 마지막 장의 족보로 어떻게 이어지는지 보세요.'],
+삼상:['마지막 사사 사무엘과 첫 왕 사울, 그리고 쫓기는 다윗의 이야기예요.','겉모습이 아니라 중심을 보시고, 낮은 사람을 높이시는 분이에요.','사울과 다윗이 잘못과 위기 앞에서 어떻게 다른지 비교해 보세요.'],
+삼하:['다윗이 왕이 되어 나라를 다스리는 이야기예요. 영광과 죄, 그 아픈 결과가 함께 나와요.','다윗의 죄를 엄하게 다루시면서도 그와 맺은 약속을 지키시는 분이에요.','7장의 약속과 11–12장의 죄와 회개를 나란히 읽어 보세요.'],
+왕상:['솔로몬이 성전을 짓고, 그 뒤 나라가 북이스라엘과 남유다로 갈라져요. 후반에는 엘리야가 등장해요.','왕의 힘이 아니라 온전한 마음을 보시고, 지친 엘리야를 먹이시는 분이에요.','왕이 많이 나와 헷갈리면 ‘여호와 보시기에’ 어떠했는지만 따라가도 좋아요.'],
+왕하:['엘리야에서 엘리사로 이어진 뒤, 북이스라엘은 앗수르에, 남유다는 바벨론에 무너져요.','오래 참으시며 돌아오라고 부르시고, 끝내 그 말씀대로 행하시는 분이에요.','멸망을 앞두고도 끝까지 선지자를 보내시는 하나님의 마음을 보세요.'],
+대상:['포로에서 돌아와 ‘우리는 누구인가’를 묻던 백성에게, 아담부터 다윗까지의 역사를 다시 들려줘요.','나라가 무너진 뒤에도 언약을 거두지 않고 처음부터 이어 오신 분이에요.','1–9장은 족보예요. 이름 하나하나가 기억되고 있다는 마음으로 가볍게 지나가세요.'],
+대하:['솔로몬부터 나라가 무너질 때까지의 역사예요. 마지막은 돌아가 성전을 지으라는 명령으로 끝나, 새 출발을 바라보게 해요.','스스로 낮추고 찾는 사람을 만나 주시며, 무너진 자리에서 다시 시작하게 하시는 분이에요.','왕들이 하나님을 찾을 때와 떠날 때 무엇이 달라지는지 살펴보세요.'],
+스:['포로로 끌려갔던 백성이 돌아와 성전을 다시 짓고, 에스라가 말씀을 가르쳐요.','이방 왕의 마음까지 움직여 백성을 돌아오게 하시는 분이에요.','방해로 공사가 멈췄다가 다시 이어지는 과정을 따라가 보세요.'],
+느:['느헤미야가 돌아와 무너진 예루살렘 성벽을 다시 쌓는 이야기예요.','기도를 들으시고, 평범한 사람들의 손으로 무너진 곳을 세우시는 분이에요.','일하면서 짧게 자주 기도하는 느헤미야의 모습을 찾아보세요.'],
+에:['페르시아 왕궁에서 에스더와 모르드개가 위기에 놓인 유다 민족을 구해요.','보이지 않는 것 같아도 백성을 지키고 계신 분이에요.','하나님이라는 말이 직접 나오지 않아요. 우연처럼 보이는 일들 속에서 그 손길을 찾아보세요.'],
+욥:['까닭을 알 수 없는 고난을 겪는 욥이 친구들과 길게 나누는 대화예요.','사람의 생각보다 크시며, 고난 중에 쏟아 낸 정직한 물음을 들으시는 분이에요.','친구들의 말이 모두 옳은 것은 아니에요. 38장부터 나오는 하나님의 말씀까지 가 보세요.'],
+시:['기쁨과 슬픔, 감사와 탄식을 담은 150편의 기도와 노래예요.','기쁨도 눈물도 그대로 들고 나아갈 수 있는 목자이자 왕이세요.','내 마음과 닮은 시 한 편을 골라 그대로 기도해 보세요.'],
+잠:['하나님을 경외하며 지혜롭게 사는 길을 알려 줘요. 10장부터는 짧은 격언이 이어져요.','일상의 말과 일, 관계까지 살피시는 지혜의 근원이세요.','한 번에 다 담으려 하지 말고, 오늘 마음에 남는 한 구절만 골라 보세요.'],
+전:['‘헛되다’는 말을 되풀이하며, 해 아래에서 사는 삶의 의미를 묻는 책이에요.','해 아래에서 찾지 못한 의미를 주시고, 모든 일을 바르게 판단하시는 분이에요.','허무한 말에서 멈추지 말고 12장의 결론까지 읽어 보세요.'],
+아:['사랑하는 두 사람이 주고받는 노래예요.','사랑을 선물로 주신 분이에요. 교회는 오래전부터 이 노래에서 백성을 향한 하나님의 사랑도 떠올려 왔어요.','말하는 사람이 자주 바뀌어요. 누구의 말인지 생각하며 읽으면 쉬워요.'],
+사:['심판의 경고와 회복의 위로가 함께 담긴 예언서예요. 40장부터 위로의 말씀이 두드러져요.','거룩하신 재판장이면서, 지친 백성을 품어 위로하시는 분이에요.','53장의 ‘고난받는 종’에 천천히 머물러 보세요. 신약은 이 말씀이 예수님에게서 이루어졌다고 전해요.'],
+렘:['나라가 무너지기 전후에 눈물로 말씀을 전한 예레미야의 이야기와 예언이에요.','아파하며 돌아오라고 부르시고, 마음에 새길 새 언약을 약속하시는 분이에요.','시간 순서대로 쓰이지 않아 헷갈릴 수 있어요. 31장의 ‘새 언약’을 꼭 찾아보세요.'],
+애:['무너진 예루살렘을 보며 부른 다섯 편의 슬픈 노래예요.','심판 가운데서도 긍휼이 아침마다 새로운 분이에요.','슬픔 한가운데인 3장에서 소망의 고백을 찾아보세요.'],
+겔:['바벨론에 끌려간 백성에게 에스겔이 환상과 상징으로 전한 말씀이에요.','먼 포로의 땅까지 함께 가시고, 죽은 것 같은 백성을 살리시는 분이에요.','상징을 다 풀지 못해도 괜찮아요. 37장의 마른 뼈 환상을 기대하며 읽어 보세요.'],
+단:['바벨론에 끌려간 다니엘과 친구들의 이야기(1–6장)와 환상(7–12장)이에요.','어떤 제국보다 높은 곳에서 역사를 다스리시는 분이에요.','낯선 땅에서도 믿음을 지키는 모습을 먼저 보고, 환상은 큰 흐름만 따라가세요.'],
+호:['호세아의 아픈 결혼을 통해, 떠난 백성을 포기하지 않는 하나님의 사랑을 보여 줘요.','배신당하고도 사랑을 포기하지 않으시는 분이에요.','꾸짖는 말씀 뒤에 숨은 안타까운 마음을 느껴 보세요.'],
+욜:['메뚜기 재앙을 보며 ‘여호와의 날’을 알리고, 돌이키라고 부르는 책이에요.','마음을 찢고 돌아오는 사람을 너그럽게 맞으시는 분이에요.','2장에 나오는 하나님의 영을 부어 주신다는 약속을 찾아보세요.'],
+암:['남유다의 목자 아모스가 풍요에 취한 북이스라엘에 정의를 외쳐요.','화려한 예배보다 정의와 공의를 바라시는 분이에요.','예배와 일상의 정의가 왜 함께 가야 하는지 생각해 보세요.'],
+옵:['구약에서 가장 짧은 책이에요. 형제의 어려움을 외면한 에돔을 꾸짖어요.','교만과 폭력을 그냥 지나치지 않으시는 분이에요.','남의 불행 앞에서 나는 어떤 모습인지 돌아보세요.'],
+욘:['니느웨로 가라는 말씀을 피해 달아난 요나의 이야기예요.','우리가 미워하는 사람까지도 아끼시는 분이에요.','마지막에 하나님이 던지신 질문에 나라면 어떻게 답할지 생각해 보세요.'],
+미:['지도자들의 불의를 꾸짖으면서, 베들레헴에서 나올 다스릴 이를 약속해요.','불의를 미워하시지만 용서하기를 기뻐하시는 분이에요.','하나님이 정말 바라시는 것이 무엇인지 6장 8절에서 찾아보세요. 마태복음은 5장의 베들레헴 약속을 예수님의 탄생과 이어 줘요.'],
+나:['잔혹했던 앗수르의 도시 니느웨에 내릴 심판을 전해요.','노하기를 더디 하시지만 악을 끝까지 내버려 두지 않으시는 분이에요.','요나서와 이어서 생각해 보면 더 깊이 읽혀요.'],
+합:['악한 일이 왜 그냥 있는지 묻는 하박국과 하나님의 대화예요.','이해되지 않는 때에도 믿고 기다릴 수 있는 분이에요.','질문으로 시작한 책이 3장에서 어떤 고백으로 끝나는지 보세요.'],
+습:['‘여호와의 날’에 올 심판을 경고하고, 남은 백성의 회복을 약속해요.','심판 너머에서 백성을 기뻐하며 노래하시는 분이에요.','3장에서 백성을 기뻐하시는 하나님의 모습을 찾아보세요.'],
+학:['포로에서 돌아온 뒤 멈춰 있던 성전 공사를 다시 시작하라고 격려해요.','낙심한 백성에게 ‘내가 너희와 함께한다’고 힘을 주시는 분이에요.','내가 뒤로 미뤄 둔 소중한 일은 무엇인지 떠올려 보세요.'],
+슥:['학개와 같은 시기에 환상과 약속으로 백성을 격려한 책이에요.','잊지 않고 돌아오셔서 백성 가운데 머무시는 분이에요.','환상은 큰 그림만 따라가고, 9장의 나귀 탄 왕을 눈여겨보세요. 복음서는 예수님이 예루살렘에 들어가실 때 이 말씀이 이루어졌다고 전해요.'],
+말:['구약의 마지막 책이에요. 마음이 식은 백성과 하나님이 묻고 답해요.','사랑을 의심하는 백성에게도 변함없이 사랑한다고 말씀하시는 분이에요.','여기까지 오신 걸 축하해요. 처음 읽은 창세기를 떠올리며 마무리해 보세요.']};
 const W='일월화수목금토',N=300,GOAL='2027-12-16';
 /* dates: local yyyy-mm-dd strings */
 const p2=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
@@ -207,7 +258,7 @@ const parts=i=>R[i].split(', ').map(p=>{const[b,r]=p.split(' '),[a,z]=r.split('-
 const full=i=>parts(i).map(p=>B[p.b][0]+' '+(p.z>p.a?p.a+'–'+p.z:p.a)+(p.b=='시'?'편':'장')).join(', ');
 const secOf=i=>S.findIndex(s=>i<=s[2]),mem=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 /* state: done sections s0..s5, settings (plan, rest, time, stamps), notes n<i> */
-const KEY='guyak2027';let st=mem(KEY)||{s:{},set:{},notes:{}},ready=false,col=null,tab='today',filt='all',open=new Set(),mon=today().slice(0,7),sel=today(),dl=null,noteN=0,lateAll=false;
+const KEY='guyak2027';let st=mem(KEY)||{s:{},set:{},notes:{}},ready=false,col=null,tab='today',filt='all',open=new Set(),mon=today().slice(0,7),sel=today(),dl=null,noteN=0,lateAll=false,exOpen=false;
 const done=i=>st.s['s'+secOf(i)]?.[i],plan=i=>st.set.plan?.[i-1]||ORIG[i],rest=()=>st.set.rest||[0],time=()=>st.set.time||'07:00';
 const all=Array.from({length:N},(_,i)=>i+1);
 const q={};let failed=false,pend=0,held=null,take=()=>{};
@@ -229,23 +280,28 @@ function make(mode,rs=rest()){const t=today(),left=all.filter(i=>!done(i)),dt=al
  return{P,caught,end:P[left.at(-1)-1]}}
 const late=()=>all.filter(i=>!done(i)&&plan(i)<today());
 function streak(){const s=new Set(all.map(done).filter(Boolean));let d=today(),n=0;if(!s.has(d))d=add(d,-1);for(;;d=add(d,-1)){if(s.has(d))n++;else if(!rest().includes(dow(d))||d<'2026-12-01')break}return n}
+/* backup nudge: 10+ readings and 30 days since the last backup (or first check) */
+let backup=null;const needBk=()=>{if(!backup)return false;const ds=all.map(done).filter(Boolean).sort(),t=today();return ds.length>9&&add(st.set.bk||ds[0],30)<=t&&(st.set.bkNext||'')<=t};
+const intro=i=>{const P=parts(i),n=P.filter(p=>p.a==1),q=n.length?n:[P[0]];return q.map(p=>`<details class="in" ${p.a==1&&!done(i)?'open':''}><summary>${p.a==1?'새로 만나는 책, ':''}${B[p.b][0]}${p.a==1?'':' 소개'}</summary><p>${INTRO[p.b][0]}</p><p><b>이 책에서 만나는 하나님</b><br>${INTRO[p.b][1]}</p><p><b>이렇게 읽어 보세요</b><br>${INTRO[p.b][2]}</p></details>`).join('')};
 /* views */
 const box=i=>`<button class="box" data-c="${i}" aria-pressed="${!!done(i)}" aria-label="${i}회차 ${full(i)} 읽음"><i></i></button>`;
 const item=(i,x='')=>`<div class="item">${box(i)}<div><b>${full(i)}</b><div class="dim">${i}회차 · ${x||fw(plan(i))}</div></div><button class="n" data-n="${i}">${st.notes[i]?'감사 보기':'한 줄 감사'}</button></div>`;
 const links=i=>'<p class="dim" style="margin-bottom:6px">본문 보기</p><div class="links">'+parts(i).flatMap(p=>{const o=[];for(let c=p.a;c<=p.z;c++)o.push(`<a target="_blank" rel="noopener" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=${B[p.b][1]}&chap=${c}" aria-label="${B[p.b][0]} ${c}${p.b=='시'?'편':'장'} 본문">${parts(i).length>1?B[p.b][0]+' ':''}${c}${p.b=='시'?'편':'장'}</a>`);return o}).join('')+'</div>';
-function vToday(){const t=today(),L=late(),td=all.filter(i=>plan(i)==t||(done(i)==t&&plan(i)>t)),nx=all.filter(i=>!done(i)&&plan(i)>t),n=all.filter(done).length,left=td.filter(i=>!done(i)),hr=new Date().getHours();let h='';
- const[m,s]=n==N?['joy','구약 완독! 끝까지 함께 걸어서 행복해요']:td.length&&!left.length?['joy',L.length?'오늘 분량 끝! 밀린 것도 천천히 가요':'참 잘했어요! 내일 또 만나요']:!td.length?['zz',t<'2027-01-01'?'곧 출발해요. 조금만 기다려요':'오늘은 푹 쉬는 날이에요']:L.length>4?['hi','괜찮아요, 오늘부터 다시 걸어요']:[hr<5||hr>21?'zz':'hi',hr>4&&hr<11?'좋은 아침! 오늘 말씀 보러 가요':hr>17||hr<5?'자기 전에 함께 읽어요':'저랑 같이 말씀 길 걸어요'];
+function vToday(){const t=today(),L=late(),td=all.filter(i=>plan(i)==t),ex=all.filter(i=>done(i)==t&&plan(i)>t),nx=all.filter(i=>!done(i)&&plan(i)>t),n=all.filter(done).length,left=td.filter(i=>!done(i)),hr=new Date().getHours();let h='';
+ const[m,s]=n==N?['joy','구약 완독! 끝까지 함께 걸어서 행복해요']:(td.length||ex.length)&&!left.length?['joy',L.length?'오늘 분량 끝! 밀린 것도 천천히 가요':ex.length?'와, 오늘 정말 많이 읽었어요!':'참 잘했어요! 내일 또 만나요']:!td.length?['zz',t<'2027-01-01'?'곧 출발해요. 조금만 기다려요':'오늘은 푹 쉬는 날이에요']:L.length>4?['hi','괜찮아요, 오늘부터 다시 걸어요']:[hr<5||hr>21?'zz':'hi',hr>4&&hr<11?'좋은 아침! 오늘 말씀 보러 가요':hr>17||hr<5?'자기 전에 함께 읽어요':'저랑 같이 말씀 길 걸어요'];
  $('lamb').innerHTML=lamb(m);$('say').textContent=s;
  if(n==N)h+='<div class="card"><div class="big">구약 1독 완독</div><p>300회차를 모두 읽었어요. 축하해요!</p></div>';
  else if(!td.length)h+=`<div class="card"><div class="big" style="margin-top:0">${t<'2027-01-01'?'출발 준비 중':L.length?'새 분량 없는 날':'쉬어 가는 날'}</div><p>${nx[0]?'다음은 '+fw(plan(nx[0]))+' '+full(nx[0])+'이에요.':''}</p></div>`;
- for(const i of td){const o=done(i),k=secOf(i);h+=`<div class="card read c${k}"><div class="tag"><span class="ic">${svg(k)}</span><span>${S[k][0]} ${i}회차<br><span class="dim">약 13분</span></span></div><div class="big">${full(i)}</div><div>${links(i)}</div><button class="chk ${o?'on':'go'}" data-c="${i}" aria-pressed="${!!o}">${o?'다 읽었어요':'읽었어요'}</button><div class="row"><button data-n="${i}">${st.notes[i]?'감사 보기':'한 줄 감사 쓰기'}</button>${o?`<button data-copy="${i}">나눔 문구 복사</button>`:''}</div></div>`}
+ for(const i of td){const o=done(i),k=secOf(i);h+=`<div class="card read c${k}"><div class="tag"><span class="ic">${svg(k)}</span><span>${S[k][0]} ${i}회차<br><span class="dim">약 13분</span></span></div><div class="big">${full(i)}</div>${intro(i)}<div>${links(i)}</div><button class="chk ${o?'on':'go'}" data-c="${i}" aria-pressed="${!!o}">${o?'다 읽었어요':'읽었어요'}</button><div class="row"><button data-n="${i}">${st.notes[i]?'감사 보기':'한 줄 감사 쓰기'}</button>${o?`<button data-copy="${i}">나눔 문구 복사</button>`:''}</div></div>`}
+ if(ex.length)h+=`<details class="card" ${exOpen?'open':''} id="ex"><summary>오늘 ${ex.length}회 더 읽었어요</summary>${ex.map(i=>item(i)).join('')}</details>`;
+ if(needBk())h+='<div class="card bk"><h3>기록을 백업해 둘까요?</h3><p style="margin:6px 0 14px">기록은 이 휴대폰에만 있어요. 파일로 저장해 두면 휴대폰을 바꿔도 되찾을 수 있어요.</p><div class="row"><button class="go" data-bkgo>백업하기</button><button data-bkno>다음에</button></div></div>';
  if(L.length){const sh=lateAll?L:L.slice(0,3);h+=`<div class="late"><h3>${L.length}회분이 밀렸어요</h3><p style="margin:6px 0 4px">읽은 것은 체크하고, 벅차면 남은 계획을 다시 짜 보세요.</p>${sh.map(i=>item(i)).join('')}<div class="row" style="margin-top:12px"><button class="go" data-plan>계획 다시 짜기</button>${L.length>3?`<button data-more>${lateAll?'접기':L.length-3+'개 더 보기'}</button>`:''}</div></div>`}
  const by={};all.forEach(i=>(by[plan(i)]??=[]).push(i));const w0=add(t,-dow(t));
  h+='<div class="card"><h3 style="margin-bottom:12px">이번 주</h3><div class="week">'+[...W].map((w,k)=>{const d=add(w0,k),r=by[d]||[],ok=r.length&&r.every(done),c=ok?'ok':r.length&&d<t?'ms':'';return`<div>${w}<i class="${c} ${d==t?'td':''}" role="img" aria-label="${fm(d)} ${ok?'읽음':!r.length?'분량 없음':d<t?'밀림':'예정'}">${ok?STAR:r.length?+d.slice(8):d<'2027-01-01'?'':'쉼'}</i></div>`}).join('')+'</div></div>';
  const due=ORIG.filter(d=>d&&d<t).length,inc=ORIG.includes(t)?1:0,gap=n<due?due-n:n>due+inc?due+inc-n:0;
  h+=`<div class="stats"><div class="c0"><b>${streak()}일</b><span>연속 읽기</span></div><div class="c4"><b>${N-n}회</b><span>남은 분량</span></div><div class="c3"><b>${gap>0?gap+'회 늦음':gap<0?-gap+'회 빠름':'딱 맞음'}</b><span>원래 일정</span></div></div>`;
  if(nx.length)h+=`<div class="card"><h3>다음 분량</h3>${nx.slice(0,3).map(i=>item(i)).join('')}</div>`;
- $('todayBody').innerHTML=h}
+ $('todayBody').innerHTML=h;const e=$('ex');if(e)e.ontoggle=()=>exOpen=e.open}
 function vList(){const v=$('q').value.trim(),t=today();$('filt').innerHTML=[['all','전체'],['no','안 읽음'],['late','밀림']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${filt==k}" class="${filt==k?'go':''}">${l}</button>`).join('');
  const hit=i=>(!v||String(i)==v||R[i].includes(v)||full(i).includes(v))&&(filt=='all'||!done(i)&&(filt=='no'||plan(i)<t));let any=0;
  $('listBody').innerHTML=S.map((s,k)=>{const r=all.slice(s[1]-1,s[2]),f=r.filter(hit),d=r.filter(done).length,o=open.has(k)||v||filt!='all';if(!f.length)return'';any=1;
@@ -254,8 +310,10 @@ function vCal(){const t=today(),[y,m]=mon.split('-').map(Number),f=mon+'-01',len
  let h=[...W].map(w=>`<span>${w}</span>`).join('')+'<span></span>'.repeat(dow(f));
  for(let n=1;n<=len;n++){const d=mon+'-'+p2(n),r=by[d]||[],k=r.filter(done).length,c=!r.length?'':k==r.length?'done':d<t?'miss':'plan',w=c=='done'?'읽음':c=='miss'?'밀림':r.length?r.length+'회':'';h+=`<button data-d="${d}" class="${c} ${d==t?'now':''} ${d==sel?'sel':''}" aria-label="${fm(d)} ${w}">${n}<small>${w}</small></button>`}
  $('cal').innerHTML=h;const r=by[sel]||[];$('dayBody').innerHTML=`<h3>${fw(sel)}</h3>`+(r.length?r.map(i=>item(i,S[secOf(i)][0]+(done(i)?' · '+fm(done(i))+' 읽음':''))).join(''):'<p class="dim" style="margin-top:8px">읽을 분량이 없는 날이에요.</p>')}
-function vStamp(){const g=st.set.stamps||{};$('stamps').innerHTML=S.map((s,k)=>{const t=s[2]-s[1]+1,d=all.slice(s[1]-1,s[2]).filter(done).length,f=d==t;return`<div class="st c${k}"><div class="ring ${f?'full':''}"><svg class="sc" viewBox="0 0 100 100" aria-hidden="true"><path d="${SCAL}"/></svg>${svg(k,'pi')}</div><h3>${s[0]}</h3><p class="dim">${f?'완독했어요':d+'/'+t+' · '+fm(ORIG[s[2]])+'까지'}</p>${f?`<button data-st="${k}" aria-pressed="${!!g[k]}" style="margin-top:8px">${g[k]?'교회 도장 받음':'도장 받았어요'}</button>`:''}</div>`}).join('');
- const ns=Object.entries(st.notes).sort((a,b)=>b[1].d<a[1].d?-1:b[1].d>a[1].d?1:b[0]-a[0]);$('notes').innerHTML=ns.length?ns.map(([i,n])=>`<div class="note"><p class="dim">${esc(n.d)} · ${full(+i)}</p><p>${esc(n.t)}</p><button data-n="${+i}" style="margin-top:8px">고치기</button></div>`).join(''):'<p style="margin-top:10px">아직 적은 감사가 없어요. 오늘 화면의 ‘한 줄 감사 쓰기’로 시작해 보세요.</p>'}
+function vStamp(){const g=st.set.stamps||{};$('stamps').innerHTML=S.map((s,k)=>{const t=s[2]-s[1]+1,d=all.slice(s[1]-1,s[2]).filter(done).length,f=d==t;return`<div class="st c${k}"><div class="ring ${f?'full':''}"><svg class="sc" viewBox="0 0 100 100" aria-hidden="true"><path d="${SCAL}"/></svg>${svg(k,'pi')}</div><h3>${s[0]}</h3><p class="dim">${f?'완독했어요':d+'/'+t+' · '+fm(ORIG[s[2]])+'까지'}</p>${f?`<button data-st="${k}" aria-pressed="${!!g[k]}" style="margin-top:8px">${g[k]?'교회 도장 받음':'도장 받았어요'}</button>`:''}</div>`}).join('');}
+const nlist=()=>Object.entries(st.notes).map(([i,n])=>({i:+i,...n})).sort((a,b)=>b.d<a.d?-1:b.d>a.d?1:b.i-a.i);
+function vNote(){const A=nlist(),v=$('nq').value.trim(),L=A.filter(n=>!v||n.t.includes(v)||full(n.i).includes(v));$('nc').textContent=A.length?'모두 '+A.length+'개':'';$('nall').hidden=$('nq').hidden=!A.length;let m='';
+ $('notes').innerHTML=L.length?L.map(n=>{const k=n.d.slice(0,7),h=k!=m?`<h3>${esc(+k.slice(0,4))}년 ${esc(+k.slice(5))}월</h3>`:'';m=k;return h+`<div class="note c${secOf(n.i)}"><div class="ft"><span class="ic">${svg(secOf(n.i))}</span><span><b>${full(n.i)}</b><br><span class="dim">${esc(fw(n.d))}</span></span><button data-n="${n.i}">고치기</button></div><p class="tx">${esc(n.t)}</p></div>`}).join(''):`<div class="note"><p>${A.length?'찾는 감사가 없어요.':'아직 적은 감사가 없어요. 오늘 말씀에서 마음에 남은 한 줄을 적어 보세요.'}</p></div>`}
 function vSet(){$('time').value=time();$('rest').innerHTML=[...W].map((w,k)=>`<label><input type="checkbox" value="${k}" ${rest().includes(k)?'checked':''}>${w}</label>`).join('');document.querySelectorAll('.remDays').forEach(e=>e.textContent=[1,2,3,4,5,6,0].filter(k=>!rest().includes(k)).map(k=>W[k]).join('·')+'요일');link()}
 function link(){const t=today(),rs=rest(),z=time().replace(':','');let d=t<'2027-01-01'?'2027-01-01':t;if(rs.length<7)while(rs.includes(dow(d)))d=add(d,1);const c=d.replace(/-/g,''),m=+z.slice(0,2)*60+ +z.slice(2)+15,ed=(m>=1440?add(d,1):d).replace(/-/g,''),e=p2(Math.floor(m/60)%24)+p2(m%60),end=all.reduce((a,i)=>plan(i)>a?plan(i):a,t).replace(/-/g,'');
  const u=new URLSearchParams({action:'TEMPLATE',text:'구약여행 성경 읽기',details:'오늘 분량을 읽고 읽기표에 체크하기',ctz:'Asia/Seoul',dates:c+'T'+z+'00/'+ed+'T'+e+'00',recur:'RRULE:FREQ=WEEKLY;BYDAY='+['SU','MO','TU','WE','TH','FR','SA'].filter((_,k)=>!rs.includes(k)).join()+';UNTIL='+end+'T145959Z'});$('gcal').href='https://calendar.google.com/calendar/render?'+u}
@@ -267,9 +325,11 @@ function road(){const n=all.filter(done).length,p=$('rp'),T=p.getTotalLength(),a
  $('ms').innerHTML=S.map((s,j)=>{const q=p.getPointAtLength(T*(j+1)/6),on=n>=s[2],c=['#ffd6c8','#ffe7a0','#c6efcd','#e0d5ff','#c5e6ff','#ffcfe1'][j];return`<g transform="translate(${q.x} ${q.y})"><circle r="21" fill="${on?c:'#fff'}" stroke="${c}" stroke-width="5"/><g transform="translate(-12 -12)" fill="#fff" stroke="#3d2c4e" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round">${IC[j]}</g><text y="41">${s[0]}</text></g>`}).join('');
  const e=p.getPointAtLength(T*f);$('me').innerHTML=`<g transform="translate(${Math.min(Math.max(e.x,26),334)-26} ${e.y-50}) scale(.36)">${lamb('hi').replace('<svg','<svg width="144" height="132"')}</g>`}
 function pop(b){const r=b.getBoundingClientRect(),l=$('lamb');l.classList.remove('hop');void l.offsetWidth;l.classList.add('hop');setTimeout(()=>l.classList.remove('hop'),1100);for(let j=0;j<14;j++){const d=document.createElement('div'),g=Math.random()*6.300;d.className='pop';d.innerHTML=STAR;d.firstChild.style.cssText='display:block;fill:'+['#ffd25e','#ff9f8c','#b9a5f5','#7fcf92'][j%4];d.style.cssText+=`left:${r.left+r.width/2-8}px;top:${r.top+r.height/2-8}px;--x:${Math.cos(g)*(60+Math.random()*90)}px;--y:${Math.sin(g)*90-50}px`;document.body.append(d);setTimeout(()=>d.remove(),1000)}}
-const NAV=[['today','오늘','M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14'],['list','읽기표','M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M4 20l1.500 1.500L8 19M12 6h8M12 13h8M12 20h8'],['cal','달력','M4 6h16v14H4zM4 11h16M8 3v4M16 3v4'],['stamp','도장','M12 3.500l2.600 5.300 5.900.8-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.8z'],['set','알림','M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4']];
-function render(){$('nav').innerHTML=NAV.map(([k,l,d])=>`<button data-t="${k}" ${tab==k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</button>`).join('');NAV.forEach(([k])=>$('v-'+k).hidden=k!=tab);road();({today:vToday,list:vList,cal:vCal,stamp:vStamp,set:vSet})[tab]();document.querySelectorAll('[data-c],[data-n],[data-plan],[data-st],#bulk,#orig,#reRest,#time,#rest input').forEach(b=>b.disabled=!ready)}
+const NAV=[['today','오늘','M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14'],['list','읽기표','M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M4 20l1.500 1.500L8 19M12 6h8M12 13h8M12 20h8'],['cal','달력','M4 6h16v14H4zM4 11h16M8 3v4M16 3v4'],['stamp','도장','M12 3.500l2.600 5.300 5.900.8-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.8z'],['note','감사','M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z'],['set','알림','M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4']];
+function render(){$('nav').innerHTML=NAV.map(([k,l,d])=>`<button data-t="${k}" ${tab==k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</button>`).join('');NAV.forEach(([k])=>$('v-'+k).hidden=k!=tab);road();({today:vToday,list:vList,cal:vCal,stamp:vStamp,note:vNote,set:vSet})[tab]();document.querySelectorAll('[data-c],[data-n],[data-plan],[data-st],#nw,#bulk,#orig,#reRest,#time,#rest input').forEach(b=>b.disabled=!ready)}
+const shareText=m=>navigator.clipboard.writeText(m).then(()=>toast('복사했어요. 원하는 곳에 붙여 넣으세요'),()=>toast('복사하지 못했어요'));
 let tt;function toast(m,undo){const t=$('toast');t.firstElementChild.textContent=m;t.lastElementChild.hidden=!undo;t.lastElementChild.onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
+function openNote(i){noteN=i;$('nh').textContent=full(noteN);$('noteText').value=mem(KEY+'d'+noteN)??st.notes[noteN]?.t??'';$('noteDlg').showModal()}
 /* plan dialog */
 let C={};function openPlan(){const L=late().length,a=make('goal'),b=make('double'),c=make('rest'),d=make('push');C={goal:a,double:b,rest:c,push:d};
  const o=[];if(a&&a.avg<=6)o.push(['goal','12월 16일 완독 지키기',`밀린 분량을 남은 날에 골고루 나눠요. ${a.max>1?'하루 평균 '+a.avg.toFixed(2)+'회, 많은 날 '+a.max+'회.':'하루 1회.'}`]);
@@ -281,10 +341,13 @@ function usePlan(P,msg,extra={}){const old={plan:st.set.plan||null,rest:st.set.r
 function toggle(i){const o=done(i);if(o){mark([i],false);toast(i+'회차 체크를 지웠어요',()=>mark([i],{[i]:o}))}else{mark([i],true);const s=S[secOf(i)],f=all.slice(s[1]-1,s[2]).every(done);toast(f?s[0]+' 완독! 도장이 채워졌어요':full(i)+' 읽음',()=>mark([i],false))}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.t){tab=d.t;render();scrollTo(0,0)}
- else if(d.c){if(!done(+d.c))pop(b);toggle(+d.c)}else if(d.n){noteN=+d.n;$('nh').textContent=full(noteN);$('noteText').value=mem(KEY+'d'+noteN)??st.notes[noteN]?.t??'';$('noteDlg').showModal()}
+ else if(d.c){if(!done(+d.c))pop(b);toggle(+d.c)}else if(d.n)openNote(+d.n);
+ else if('bkgo'in d)backup();else if('bkno'in d)setting({bkNext:add(today(),7)});
  else if('plan'in d)openPlan();else if('more'in d){lateAll=!lateAll;render()}else if(d.f){filt=d.f;render()}else if(d.s){const k=+d.s;open.has(k)?open.delete(k):open.add(k);render()}
  else if(d.d){sel=d.d;render()}else if(d.st)setting({stamps:{...st.set.stamps,[d.st]:st.set.stamps?.[d.st]?false:today()}})
- else if(d.copy){const i=+d.copy,n=all.filter(done).length,m=`[구약여행 ${i}회차] ${full(i)} 읽었어요! (${n}/300)`+(st.notes[i]?'\n'+st.notes[i].t:'');navigator.clipboard.writeText(m).then(()=>toast('복사했어요. 목장이나 가족 방에 붙여 넣으세요'),()=>toast('복사하지 못했어요'))}});
+ else if(d.copy){const i=+d.copy,n=all.filter(done).length,m=`[구약여행 ${i}회차] ${full(i)} 읽었어요! (${n}/300)`+(st.notes[i]?'\n'+st.notes[i].t:'');shareText(m)}});
+$('nq').oninput=()=>vNote();$('nall').onclick=()=>shareText('[구약여행 한 줄 감사]\n\n'+nlist().reverse().map(n=>fm(n.d)+' · '+full(n.i)+'\n'+n.t).join('\n\n'));
+$('nw').onclick=()=>{const t=today(),i=all.find(i=>plan(i)==t)||[...all].reverse().find(done)||1;openNote(i)};
 $('q').oninput=vListLock;function vListLock(){vList();document.querySelectorAll('#listBody [data-c]').forEach(b=>b.disabled=!ready)}
 const mv=n=>{const[y,m]=mon.split('-').map(Number),d=new Date(Date.UTC(y,m-1+n,1));mon=d.toISOString().slice(0,7);render()};$('pm').onclick=()=>mv(-1);$('nm').onclick=()=>mv(1);
 $('noteText').oninput=()=>mem(KEY+'d'+noteN,$('noteText').value);
@@ -302,8 +365,11 @@ const file=(name,text,type)=>{const u=URL.createObjectURL(new Blob([text],{type}
 dl={save:async f=>file(f.filename,f.data,'text/calendar')};
 const isD=x=>typeof x=='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(U(x));
 function clean(o){const n={s:{},set:{},notes:{}};if(!o||typeof o.s!='object'||!o.s)throw 0;for(const i of all){const k='s'+secOf(i),d=o.s[k]?.[i],t=o.notes?.[i];if(isD(d))(n.s[k]??={})[i]=d;if(t&&typeof t.t=='string'&&t.t&&isD(t.d))n.notes[i]={t:t.t.slice(0,1000),d:t.d}}
- const q=o.set||{};if(Array.isArray(q.plan)&&q.plan.length==N&&q.plan.every(isD))n.set.plan=q.plan;if(Array.isArray(q.rest)&&q.rest.length<7&&q.rest.every(x=>Number.isInteger(x)&&x>=0&&x<7))n.set.rest=q.rest;if(/^\d\d:\d\d$/.test(q.time))n.set.time=q.time;if(q.stamps&&typeof q.stamps=='object'){n.set.stamps={};for(let k=0;k<6;k++)if(isD(q.stamps[k]))n.set.stamps[k]=q.stamps[k]}return n}
-$('bkOut').onclick=()=>{file('구약여행-백업-'+today()+'.json',JSON.stringify(st),'application/json');toast('백업 파일을 만들었어요')};
+ const q=o.set||{};if(Array.isArray(q.plan)&&q.plan.length==N&&q.plan.every(isD))n.set.plan=q.plan;if(Array.isArray(q.rest)&&q.rest.length<7&&q.rest.every(x=>Number.isInteger(x)&&x>=0&&x<7))n.set.rest=q.rest;for(const k of['bk','bkNext'])if(isD(q[k]))n.set[k]=q[k];if(/^\d\d:\d\d$/.test(q.time))n.set.time=q.time;if(q.stamps&&typeof q.stamps=='object'){n.set.stamps={};for(let k=0;k<6;k++)if(isD(q.stamps[k]))n.set.stamps[k]=q.stamps[k]}return n}
+const saved=()=>{setting({bk:today(),bkNext:''});toast('백업 파일을 만들었어요')};
+backup=async()=>{const name='구약여행-백업-'+today()+'.json',text=JSON.stringify(st),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+ if(ios&&navigator.canShare){const f=new File([text],name,{type:'application/json'});if(navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return saved()}catch(e){if(e.name=='AbortError')return}}
+ file(name,text,'application/json');saved()};$('bkOut').onclick=()=>backup();
 $('bkIn').onclick=()=>$('bkFile').click();
 $('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const n=clean(JSON.parse(await f.text())),old=st,put=x=>{st=x;mem(KEY,st);render()};put(n);toast('백업을 불러왔어요. 지금까지 '+all.filter(done).length+'회',()=>put(old))}catch{toast('이 앱의 백업 파일이 아니에요')}};
 addEventListener('storage',e=>{if(e.key==KEY){st=mem(KEY)||{s:{},set:{},notes:{}};render()}});
