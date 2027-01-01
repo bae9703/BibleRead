@@ -85,7 +85,7 @@ button.chk.go{box-shadow:0 6px 0 var(--pinkd)}button.chk.go:active{box-shadow:0 
 .opt:has(:checked){border-color:var(--pink);background:var(--soft)}
 .opt b{font:400 18px/1.3 Jua,sans-serif}
 .opt input{min-height:0;width:20px;height:20px;margin:0 8px 0 0;vertical-align:-3px;accent-color:#e27a66}
-.opt p{font-size:15px;margin-top:4px}
+.opt p{font-size:15px;margin-top:4px}.opt p>span{display:block}.opt .gd{display:flex;justify-content:space-between;align-items:center}.opt strong{font:400 20px/1.3 Jua,sans-serif}.opt input[type=range]{display:block;width:100%;height:44px;margin:0;padding:0;border:0;background:none;accent-color:#e27a66}#gx{margin-top:6px}
 .map{padding:18px 0 0;overflow:hidden}.map h3{padding:0 18px}.map svg{display:block;width:100%;height:auto;margin-top:10px}
 .map text{font:400 15px Jua,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--hill2);stroke-width:5px;stroke-linejoin:round}
 .pop{position:fixed;z-index:9;width:16px;height:16px;pointer-events:none;animation:pop .95s ease-out forwards}
@@ -274,11 +274,11 @@ const status=t=>$('sync').textContent=t;
 function mark(list,on){const ss=new Set;for(const i of list){const k='s'+secOf(i);st.s[k]={...st.s[k]};if(on)st.s[k][i]=typeof on=='object'?on[i]:today();else delete st.s[k][i];ss.add(k)}for(const k of ss)save(k,{done:st.s[k]});render()}
 function setting(o){st.set={...st.set,...o};save('settings',st.set);render()}
 /* rescheduling */
-function make(mode,rs=rest()){const t=today(),left=all.filter(i=>!done(i)),dt=all.filter(i=>done(i)==t).length,P=all.map(i=>plan(i)),begin=t<'2027-01-01'?'2027-01-01':t;
+function make(mode,rs=rest(),goal=GOAL){const t=today(),left=all.filter(i=>!done(i)),dt=all.filter(i=>done(i)==t).length,P=all.map(i=>plan(i)),begin=t<'2027-01-01'?'2027-01-01':t;
  const ok=d=>!rs.includes(dow(d));
- if(mode=='goal'){const ds=[];for(let d=dt?add(begin,1):begin;d<=GOAL;d=add(d,1))if(ok(d))ds.push(d);if(!ds.length)return null;
+ if(mode=='goal'){const ds=[];for(let d=dt?add(begin,1):begin;d<=goal;d=add(d,1))if(ok(d))ds.push(d);if(!ds.length)return null;
   left.forEach((i,j)=>P[i-1]=ds[left.length<=ds.length?j:Math.floor(j*ds.length/left.length)]);
-  return{P,max:Math.ceil(left.length/ds.length),end:P[left.at(-1)-1],avg:left.length/ds.length}}
+  return{P,max:Math.ceil(left.length/ds.length),end:P[left.at(-1)-1],avg:left.length/ds.length,more:left.length-ds.length}}
  const k=mode=='double'?2:1;let j=0,caught='';
  for(let d=begin;j<left.length;d=add(d,1)){if(mode!='rest'&&!ok(d))continue;let c=d==t?dt:0;
   while(c<k&&j<left.length&&(mode=='push'||ORIG[left[j]]<=d)){P[left[j]-1]=d;j++;c++}
@@ -324,7 +324,7 @@ function vToday(){const t=today(),L=late(),td=all.filter(i=>plan(i)==t),ex=all.f
  for(const i of td){const o=done(i),k=secOf(i);h+=`<div class="card read c${k}"><div class="tag"><span class="ic">${svg(k)}</span><span>${S[k][0]} ${i}회차<br><span class="dim">약 13분</span></span></div><div class="big">${full(i)}</div>${era(i)}${intro(i)}<div>${links(i)}</div><button class="chk ${o?'on':'go'}" data-c="${i}" aria-pressed="${!!o}">${o?'다 읽었어요':'읽었어요'}</button><div class="row"><button data-n="${i}">${st.notes[i]?'감사 보기':'한 줄 감사 쓰기'}</button>${o?`<button data-copy="${i}">나눔 문구 복사</button>`:''}</div></div>`}
  if(ex.length)h+=`<details class="card" ${exOpen?'open':''} id="ex"><summary>오늘 ${ex.length}회 더 읽었어요</summary>${ex.map(i=>item(i)).join('')}</details>`;
  if(needBk())h+='<div class="card bk"><h3>기록을 백업해 둘까요?</h3><p style="margin:6px 0 14px">기록은 이 휴대폰에만 있어요. 파일로 저장해 두면 휴대폰을 바꿔도 되찾을 수 있어요.</p><div class="row"><button class="go" data-bkgo>백업하기</button><button data-bkno>다음에</button></div></div>';
- if(L.length){const sh=lateAll?L:L.slice(0,3);h+=`<div class="late"><h3>${L.length}회분이 밀렸어요</h3><p style="margin:6px 0 4px">읽은 것은 체크하고, 벅차면 남은 계획을 다시 짜 보세요.</p>${sh.map(i=>item(i)).join('')}<div class="row" style="margin-top:12px"><button class="go" data-plan>계획 다시 짜기</button>${L.length>3?`<button data-more>${lateAll?'접기':L.length-3+'개 더 보기'}</button>`:''}</div></div>`}
+ if(L.length){const sh=lateAll?L:L.slice(0,3);h+=`<div class="late"><h3>${L.length}회분이 밀렸어요</h3><p style="margin:6px 0 4px">이미 읽었다면 체크하고, 아니면 오늘부터 다시 시작해 보세요.</p>${sh.map(i=>item(i)).join('')}<div class="row" style="margin-top:12px"><button class="go" data-plan>계획 다시 짜기</button>${L.length>3?`<button data-more>${lateAll?'접기':L.length-3+'개 더 보기'}</button>`:''}</div></div>`}
  const by={};all.forEach(i=>(by[plan(i)]??=[]).push(i));const w0=add(t,-dow(t));
  h+='<div class="card"><h3 style="margin-bottom:12px">이번 주</h3><div class="week">'+[...W].map((w,k)=>{const d=add(w0,k),r=by[d]||[],ok=r.length&&r.every(done),c=ok?'ok':r.length&&d<t?'ms':'';return`<div>${w}<i class="${c} ${d==t?'td':''}" role="img" aria-label="${fm(d)} ${ok?'읽음':!r.length?'분량 없음':d<t?'밀림':'예정'}">${ok?STAR:r.length?+d.slice(8):d<'2027-01-01'?'':'쉼'}</i></div>`}).join('')+'</div></div>';
  const due=ORIG.filter(d=>d&&d<t).length,inc=ORIG.includes(t)?1:0,gap=n<due?due-n:n>due+inc?due+inc-n:0;
@@ -360,12 +360,20 @@ const shareText=m=>navigator.clipboard.writeText(m).then(()=>toast('복사했어
 let tt;function toast(m,undo){const t=$('toast');t.firstElementChild.textContent=m;t.lastElementChild.hidden=!undo;t.lastElementChild.onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
 function openNote(i){noteN=i;$('nh').textContent=full(noteN);$('noteText').value=mem(KEY+'d'+noteN)??st.notes[noteN]?.t??'';$('noteDlg').showModal()}
 /* plan dialog */
-let C={};function openPlan(){const L=late().length,a=make('goal'),b=make('double'),c=make('rest'),d=make('push');C={goal:a,double:b,rest:c,push:d};
- const o=[];if(a&&a.avg<=6)o.push(['goal','12월 16일 완독 지키기',`밀린 분량을 남은 날에 골고루 나눠요. ${a.max>1?'하루 평균 '+a.avg.toFixed(2)+'회, 많은 날 '+a.max+'회.':'하루 1회.'}`]);
- o.push(['double','하루 2회씩 따라잡기',`${b.end>GOAL?'':fm(b.caught)+'에 원래 일정을 따라잡고, 그 뒤엔 하루 1회. '}완독 ${fm(b.end)}.`]);
- if(rest().length)o.push(['rest','쉬는 날에 보충하기',`하루 1회를 지키면서 쉬는 날에도 읽어요. ${c.end<=GOAL?fm(c.caught)+'에 따라잡아요.':''} 완독 ${c.end.slice(0,4)>'2027'?'내년 ':''}${fm(c.end)}.`]);
- o.push(['push','하루 1회 그대로, 뒤로 미루기',`부담은 그대로 두고 완독일을 늦춰요. 완독 ${d.end.slice(0,4)>'2027'?'내년 ':''}${fm(d.end)}.`]);
- $('opts').innerHTML=o.map(([k,t,x],j)=>`<label class="opt"><input type="radio" name="m" value="${k}" ${j?'':'checked'}><b>${t}</b><p>${x}</p></label>`).join('');$('planDlg').showModal()}
+let C={};const LAST='2027-12-31',clampGoal=d=>{const t=today(),lo=t>GOAL?t:GOAL;return d>LAST?LAST:d<lo?lo:d},curEnd=()=>clampGoal(all.reduce((a,i)=>plan(i)>a?plan(i):a,GOAL));
+const perDay=p=>p.max>1?p.avg<2?`하루 1회, 2회 읽는 날이 ${p.more}일 있어요.`:`하루 ${Math.floor(p.avg)==p.max?p.max:Math.floor(p.avg)+'–'+p.max}회씩 읽어요.`:'하루 1회면 돼요.';
+function openPlan(){const t=today(),lo=t>GOAL?t:GOAL,days=Math.round((U(LAST)-U(lo))/864e5),o=[];C={};
+ const mk=d=>make('goal',rest(),d),set=(k,p,h,x)=>{C[k]=p;o.push([k,h,x])};
+ if(t<=LAST&&mk(LAST)?.avg<=6){let d=curEnd();while(d<LAST&&!(mk(d)?.avg<=3))d=add(d,1);const p=mk(d);set('goal',p,'완독일 정하고 나누기',`<span class="gd"><span>완독일</span><strong id="gl">${fw(d)}</strong></span>${days>0?`<input type="range" id="gr" min="0" max="${days}" value="${Math.round((U(d)-U(lo))/864e5)}" aria-label="완독일" aria-valuetext="${fw(d)}"><span class="gd dim"><span>${fm(lo)}</span><span>${fm(LAST)}</span></span>`:''}<span id="gx">${perDay(p)}</span>`)}
+ let p=make('push'),x=`밀린 것부터 오늘 이어서 하루 1회씩 읽어요. 완독일은 ${p.end.slice(0,4)>t.slice(0,4)?'내년 ':''}${fm(p.end)}이에요.`;
+ if(p.end>LAST&&t<=LAST){const c=mk(LAST);if(c&&c.avg<=6){p=c;x=`밀린 것부터 오늘 이어서 읽고 12월 31일에 마쳐요. ${perDay(c)}`}}
+ set('push',p,'오늘부터 다시 시작하기',x);
+ const b=make('double'),c=rest().length?make('rest'):null;
+ if(b.end<=LAST)set('double',b,'하루 2회씩 따라잡기',`${b.end>GOAL?'':fm(b.caught)+'에 원래 일정을 따라잡고, 그 뒤엔 하루 1회. '}완독 ${fm(b.end)}.`);
+ if(c&&c.end<=LAST)set('rest',c,'쉬는 날에 보충하기',`하루 1회를 지키면서 쉬는 날에도 읽어요. ${c.end<=GOAL?fm(c.caught)+'에 따라잡아요. ':''}완독 ${fm(c.end)}.`);
+ $('opts').innerHTML=o.map(([k,h,x],j)=>`<label class="opt"><input type="radio" name="m" value="${k}" ${j?'':'checked'}><b>${h}</b><p>${x}</p></label>`).join('');
+ const g=$('gr');if(g)g.oninput=()=>{const d=add(lo,+g.value),p=mk(d);document.querySelector('[name=m][value=goal]').checked=true;$('gl').textContent=fw(d);g.setAttribute('aria-valuetext',fw(d));if(p&&p.avg<=6){C.goal=p;$('gx').textContent=perDay(p)}else{C.goal=null;$('gx').textContent='남은 날이 너무 적어요. 날짜를 뒤로 옮겨 주세요.'}$('pa').disabled=!C.goal};
+ $('opts').onchange=()=>{const m=document.querySelector('[name=m]:checked').value;$('pa').disabled=!C[m]};$('pa').disabled=!C[o[0][0]];$('planDlg').showModal()}
 function usePlan(P,msg,extra={}){const old={plan:st.set.plan||null,rest:st.set.rest||[0]};setting({plan:P,...extra});toast(msg,()=>setting(old))}
 function toggle(i){const o=done(i);if(o){mark([i],false);toast(i+'회차 체크를 지웠어요',()=>mark([i],{[i]:o}))}else{mark([i],true);const s=S[secOf(i)],f=all.slice(s[1]-1,s[2]).every(done);toast(f?s[0]+' 완독! 도장이 채워졌어요':full(i)+' 읽음',()=>mark([i],false))}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
@@ -385,7 +393,7 @@ const clr=()=>{try{localStorage.removeItem(KEY+'d'+noteN)}catch{}};$('nx').oncli
 $('ns').onclick=()=>{const t=$('noteText').value.trim(),n=st.notes[noteN];if(t)st.notes[noteN]={t,d:n?.d||today()};else delete st.notes[noteN];if(t||n)save('n'+noteN,st.notes[noteN]||{t:'',d:''});clr();$('noteDlg').close();render()};
 $('ex2').onclick=()=>$('eraDlg').close();$('px').onclick=()=>$('planDlg').close();$('pa').onclick=()=>{const m=document.querySelector('[name=m]:checked').value;$('planDlg').close();usePlan(C[m].P,'남은 계획을 다시 짰어요')};
 $('time').onchange=()=>{if($('time').value)setting({time:$('time').value})};$('rest').onchange=()=>{const r=[...document.querySelectorAll('#rest :checked')].map(x=>+x.value);if(r.length>6){toast('읽는 요일이 하루는 있어야 해요');render();return}setting({rest:r})};
-$('reRest').onclick=()=>{const m=make('goal');m?usePlan(m.P,'12월 16일 완독에 맞춰 다시 짰어요'):toast('목표일이 지났어요. 오늘 화면에서 계획을 골라 주세요')};
+$('reRest').onclick=()=>{const g=curEnd(),m=make('goal',rest(),g);m?usePlan(m.P,fm(g)+' 완독에 맞춰 다시 짰어요'):toast('목표일이 지났어요. 오늘 화면에서 계획을 골라 주세요')};
 $('orig').onclick=()=>usePlan(null,'원래 읽기표 일정으로 되돌렸어요',{rest:[0]});
 $('bulk').onclick=()=>{const n=+$('upto').value;if(!(n>=1&&n<=N&&n%1==0))return toast('1부터 300 사이 숫자를 넣어 주세요');const l=all.slice(0,n).filter(i=>!done(i));if(!l.length)return toast('이미 모두 체크되어 있어요');mark(l,Object.fromEntries(l.map(i=>[i,plan(i)<today()?plan(i):today()])));$('upto').value='';toast(l.length+'회분을 체크했어요',()=>mark(l,false))};
 $('ics').onclick=async()=>{if(!dl)return toast('여기서는 파일을 저장할 수 없어요. 구글 캘린더 버튼을 써 주세요');try{await dl.save({filename:'구약여행-읽기알림.ics',data:ics()});toast('저장했어요. 파일을 열어 캘린더에 추가하세요')}catch(e){if(e?.code!='declined')toast('파일을 저장하지 못했어요. 구글 캘린더 버튼을 써 주세요')}};
