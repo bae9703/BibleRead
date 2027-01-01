@@ -92,7 +92,7 @@ button.chk.go{box-shadow:0 6px 0 var(--pinkd)}button.chk.go:active{box-shadow:0 
 @keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 </style>
 <section id="v-today" class="wrap today"><div id="todayBody"></div>
-<div class="card map"><h3>여정 지도</h3><svg id="road" viewBox="0 0 360 292" role="img" aria-label="율법서에서 소선지서까지의 여정">
+<div class="card map"><div class="row" style="justify-content:space-between;padding-right:16px"><h3>여정 지도</h3><button data-era="" class="eo">성경 연대기</button></div><svg id="road" viewBox="0 0 360 292" role="img" aria-label="율법서에서 소선지서까지의 여정">
 <rect width="360" height="292" style="fill:var(--hill2)"/><path d="M0 96Q90 60 190 92T360 78V0H0Z" style="fill:var(--hill)" opacity=".55"/><path d="M0 292V214Q100 184 210 214T360 200V292Z" style="fill:var(--hill)" opacity=".55"/>
 <path id="rp" d="M30 236H270C340 236 340 144 270 144H90C20 144 20 52 90 52H318" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
 <path id="rd" fill="none" stroke="#ffd25e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
@@ -110,7 +110,7 @@ button.chk.go{box-shadow:0 6px 0 var(--pinkd)}button.chk.go:active{box-shadow:0 
 #q{width:100%;margin:14px 0;background:var(--card);border-color:transparent;border-radius:18px;min-height:50px}
 #filt button{background:var(--card)}#filt .go{background:var(--pink)}
 </style>
-<section id="v-list" class="wrap" hidden><div class="row" style="justify-content:space-between"><h2>읽기표</h2><button data-era="" class="eo">성경 연대기</button></div>
+<section id="v-list" class="wrap" hidden><h2>읽기표</h2>
 <input id="q" type="search" placeholder="책 이름이나 회차 찾기 (예: 시편)" aria-label="읽기표 찾기">
 <div class="row" id="filt" style="margin-bottom:18px"></div><div id="listBody"></div></section>
 
@@ -137,9 +137,9 @@ button.chk.go{box-shadow:0 6px 0 var(--pinkd)}button.chk.go:active{box-shadow:0 
 <section id="v-stamp" class="wrap" hidden><h2>완독 도장</h2><p class="dim" style="margin-top:6px">구간을 다 읽으면 도장이 색을 입어요. 실제 도장은 양 채플 안내데스크(수지 1층, 분당 8층)에서 찍고 표시해 두세요.</p>
 <div class="stamps" id="stamps"></div></section>
 <style>
-button.era{display:block;width:100%;text-align:left;background:none;padding:6px 0 4px;border-radius:12px;font-weight:400;line-height:1.5}.era>span{display:block}.era b{margin-right:4px}.era .dim{margin-top:2px}.era .dim+span{margin-top:8px}
+button.era{display:block;width:100%;text-align:left;background:var(--bg);padding:12px 14px 14px;border-radius:20px;margin:12px 0 14px;font-weight:400;line-height:1.5}.era>span{display:block}.era b{margin-right:4px}.era .eh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.era .eh b{font:400 17px/1.3 Jua,sans-serif}.era .go2{background:var(--sun);color:var(--ink0);font-size:14px;font-weight:700;border-radius:12px;padding:5px 12px}button.era:active{transform:scale(.985)}.era .dim{margin-top:2px}.era .dim+span{margin-top:8px}
 .era .eb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;align-items:center;height:14px;margin-bottom:8px}.eb i{height:8px;border-radius:9px;background:var(--line)}.eb .p{background:#ffd9a8}.eb .n{background:var(--pink);height:13px}
-.eo{background:var(--card)}#eraList{position:relative;list-style:none;margin:20px 0 10px;padding:0}#eraList li{position:relative;padding:0 10px 18px 34px}#eraList li::before{content:"";position:absolute;left:8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--sun)}#eraList li::after{content:"";position:absolute;left:13.500px;top:23px;bottom:-3px;width:3px;background:var(--line)}#eraList li:last-child::after{display:none}
+#eraList{position:relative;list-style:none;margin:20px 0 10px;padding:0}#eraList li{position:relative;padding:0 10px 18px 34px}#eraList li::before{content:"";position:absolute;left:8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--sun)}#eraList li::after{content:"";position:absolute;left:13.500px;top:23px;bottom:-3px;width:3px;background:var(--line)}#eraList li:last-child::after{display:none}
 #eraList .now{background:var(--soft);border-radius:18px;padding-block:12px;margin:-8px 0 14px}#eraList .now::before{background:var(--pink);top:17px}#eraList .now::after{top:36px;bottom:-17px}#eraList .sub{font-size:14px;line-height:1.45;margin-top:7px;padding:7px 11px;border-radius:13px;background:var(--bg)}#eraList .now .sub{background:var(--card)}#eraList .sub strong{display:block;font-size:15px;font-weight:700}#eraList .sub span{color:var(--dim)}#eraList .sub.on,#eraList .now .sub.on{background:var(--pink);color:var(--ink0)}#eraList .sub.on span{color:var(--ink0)}
 #eraList b{font:400 19px/1.3 Jua,sans-serif}
 details.in{background:var(--c);color:var(--ink0);border-radius:20px;padding:2px 16px;margin:14px 0}details.in+details.in{margin-top:-4px}
@@ -305,7 +305,7 @@ const AT={창:[[1,0]],출:[[1,1]],레:[[1,1]],민:[[1,1]],신:[[1,1]],수:[[1,2]
 미:[[1,5,'열왕기하 15–20장 무렵, 북이스라엘과 남유다에 전한 말씀이에요']],나:[[1,5,'앗수르가 무너지기 전, 니느웨를 두고 전한 말씀이에요']],합:[[1,5,'바벨론이 다가오던 때의 말씀이에요']],습:[[1,5,'열왕기하 22–23장, 요시야 왕 때의 말씀이에요']],
 학:[[1,7,'에스라 5장과 같은 때예요']],슥:[[1,7,'에스라 5–6장 무렵에 시작된 말씀이에요']],말:[[1,7,'느헤미야 무렵, 마음이 식은 백성에게 전한 말씀이에요']]};
 const at=p=>AT[p.b].filter(x=>x[0]<=p.a).at(-1);
-const era=i=>{const P=parts(i),A=P.map(at),on=new Set(A.map(x=>x[1])),lo=Math.min(...on);let last=-1;return`<button class="era" data-era="${i}" aria-label="성경 연대기 보기"><span class="eb">${ERA.map((e,k)=>`<i class="${on.has(k)?'n':k<lo?'p':''}"></i>`).join('')}</span>${A.map((x,j)=>{const h=x[1]!=last?`<span><b>${ERA[x[1]][0]}</b> ${ERA[x[1]][1]}</span>`:'';last=x[1];return h+(x[2]?`<span class="dim">${P.length>1?B[P[j].b][0]+': ':''}${x[2]}</span>`:'')}).join('')}</button>`};
+const era=i=>{const P=parts(i),A=P.map(at),on=new Set(A.map(x=>x[1])),lo=Math.min(...on);let last=-1;return`<button class="era" data-era="${i}" ><span class="eh"><b>성경 연대기</b><span class="go2">전체 보기</span></span><span class="eb">${ERA.map((e,k)=>`<i class="${on.has(k)?'n':k<lo?'p':''}"></i>`).join('')}</span>${A.map((x,j)=>{const h=x[1]!=last?`<span><b>${ERA[x[1]][0]}</b> ${ERA[x[1]][1]}</span>`:'';last=x[1];return h+(x[2]?`<span class="dim">${P.length>1?B[P[j].b][0]+': ':''}${x[2]}</span>`:'')}).join('')}</button>`};
 function openEra(L){const P=L.flatMap(parts),on=P.map(p=>at(p)[1]),hit=([b,a=1,z=999])=>P.some(p=>p.b==b&&p.a<=z&&p.z>=a),nm=([b,a,z])=>b+(a?' '+(a==z?a:a+'–'+z):'');
  $('eraList').innerHTML=ERA.map((e,k)=>`<li class="${on.includes(k)?'now':''}"><b>${e[0]}</b><p>${e[1]}</p>${SUB[k]?SUB[k].map(([n,...B])=>{const h=B.some(hit);return`<p class="sub ${h?'on':''}"${h?' aria-current="true"':''}><strong>${n}</strong><span>${B.map(nm).join(' · ')}</span></p>`}).join(''):`<p class="dim">${e[2]}</p>`}</li>`).join('');
  $('eraDlg').showModal();const n=document.querySelector('#eraList .now');$('eraDlg').scrollTop=n?Math.max(0,n.offsetTop-20):0}
